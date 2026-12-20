@@ -903,7 +903,56 @@ body.lenta{padding-top:var(--portfolio-bar)}
 @media(max-width:480px){.portfolio-postscript > div{align-items:flex-start;flex-direction:column;gap:12px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media print{body.lenta{padding-top:0}.portfolio-bar,.portfolio-postscript{display:none}}
-</style></head><body class="lenta" id="portfolio-top"><header class="portfolio-bar" aria-label="Навигация по портфолио">
+</style><style id="portfolio-mobile-layout">
+/* Keep artwork on its original design canvas; reflow type and controls on phones. */
+@media screen and (max-width:767px){
+#page{--mu:calc(1px / var(--portfolio-scale,.2))}
+#page .about,#page .contents{height:auto;padding:calc(26 * var(--mu)) var(--pad) calc(34 * var(--mu))}
+#page .about :is(.ph,.nm,.intro,.cols,.ct),#page .contents :is(.t,ol){position:relative;inset:auto;width:auto}
+#page .about .ph{height:calc(260 * var(--mu));width:100%;background-size:cover;background-position:center 37%;margin-bottom:calc(23 * var(--mu))}
+#page .about .tape{top:calc(20 * var(--mu));left:18%}
+#page .about .nm{font-size:clamp(125px,calc(34 * var(--mu)),188px);line-height:1.04;overflow-wrap:anywhere}
+#page .about .intro{font-size:calc(16 * var(--mu));line-height:1.42;margin-top:calc(16 * var(--mu))}
+#page .about .cols{grid-template-columns:1fr;gap:calc(18 * var(--mu));margin-top:calc(22 * var(--mu))}
+#page .about .cols h4{font-size:calc(14 * var(--mu));line-height:1.2;padding-bottom:calc(6 * var(--mu));margin-bottom:calc(7 * var(--mu))}
+#page .about .cols p,#page .about .cols .job span{font-size:calc(14 * var(--mu));line-height:1.45}
+#page .about .cols .job{grid-template-columns:calc(86 * var(--mu)) minmax(0,1fr);gap:calc(8 * var(--mu))}
+#page .about .ct{margin-top:calc(18 * var(--mu));gap:calc(24 * var(--mu))}
+#page .about .ct a{font-size:calc(15 * var(--mu));padding:calc(8 * var(--mu)) 0}
+#page .about .ct .k{font-size:calc(12 * var(--mu))}
+#page .contents .t{font-size:calc(32 * var(--mu));letter-spacing:0;line-height:1.03;margin-bottom:calc(16 * var(--mu))}
+#page .contents ol{width:100%}
+#page .contents .stars{display:none}
+#page .contents li{display:grid;grid-template-columns:calc(25 * var(--mu)) minmax(0,1fr) calc(22 * var(--mu));align-items:center;gap:calc(3 * var(--mu)) calc(8 * var(--mu));padding:calc(9 * var(--mu)) 0;min-height:calc(49 * var(--mu))}
+#page .contents li :is(.n,.p,.d){font-size:calc(11 * var(--mu));width:auto}
+#page .contents li .s{font-size:calc(14 * var(--mu));min-width:0}
+#page .contents li .d{grid-column:2;grid-row:2}
+#page .contents li .p{grid-column:3;grid-row:1}
+#page .section .ds{width:calc(100% - 2 * var(--pad));bottom:calc(17 * var(--mu))}
+#page .section .list{font-size:calc(10 * var(--mu));gap:calc(4 * var(--mu)) calc(9 * var(--mu))}
+#page .section .txt{font-size:calc(12 * var(--mu));line-height:1.36;max-width:80%}
+#page .section .ttl{top:calc(35 * var(--mu))}
+#page .section{height:max(900px,calc(208 * var(--mu)))}
+#page .proj-top{grid-template-columns:minmax(0,1fr);gap:calc(12 * var(--mu));align-items:start;margin-bottom:calc(24 * var(--mu))}
+#page .proj-top.rev :is(.l,.r){order:0;text-align:left}
+#page .proj-top h2{font-size:clamp(101px,calc(27 * var(--mu)),167px)!important;line-height:1;overflow-wrap:anywhere}
+#page .proj-top .pn{font-size:calc(13 * var(--mu));margin-bottom:calc(10 * var(--mu))}
+#page .proj-top .tags{font-size:calc(13 * var(--mu));margin-top:calc(10 * var(--mu))}
+#page .proj-top .tx{grid-template-columns:minmax(0,1fr);gap:calc(9 * var(--mu))}
+#page .proj-top .tx p{font-size:calc(14 * var(--mu))!important;line-height:1.5!important}
+#page .proj-top .tx .k{font-size:calc(10 * var(--mu))!important}
+#page .proj-top .meta,#page .proj-top .meta .v,#page .proj-top .meta .k{font-size:calc(12 * var(--mu));overflow-wrap:anywhere}
+#page .cap-line{flex-wrap:wrap;gap:calc(3 * var(--mu)) calc(8 * var(--mu));margin-bottom:calc(8 * var(--mu))}
+#page .cap-line :is(.pn,.tt,.sb){font-size:calc(11 * var(--mu));letter-spacing:.025em}
+#page .thanks{height:max(1080px,calc(390 * var(--mu)))}
+#page .thanks .ttl{top:calc(58 * var(--mu))}
+#page .thanks .inv{font-size:calc(15 * var(--mu));left:var(--pad);right:var(--pad);bottom:calc(155 * var(--mu))}
+#page .thanks .ct{bottom:calc(44 * var(--mu));text-align:left;gap:calc(10 * var(--mu));grid-template-columns:repeat(2,minmax(0,1fr))}
+#page .thanks .ct .k{font-size:calc(11 * var(--mu))}
+#page .thanks .ct .v{font-size:calc(14 * var(--mu));overflow-wrap:anywhere}
+}
+</style>
+</head><body class="lenta" id="portfolio-top"><header class="portfolio-bar" aria-label="Навигация по портфолио">
 <a href="#portfolio-top" class="portfolio-mark" aria-label="К началу портфолио">ЛИНА ✦</a>
 <nav class="portfolio-menu" aria-label="Разделы портфолио"><a href="#about">Обо мне</a><a href="#part1">Брендинг</a><a href="#part2">Полиграфия</a><a href="#part3">Упаковка</a><a href="#part4">Веб-дизайн</a><a href="#part5">Одежда</a></nav>
 <div class="portfolio-social"><a href="https://t.me/Lins66">Telegram ↗</a><a href="https://vk.ru/its_silly">ВКонтакте ↗</a></div>
@@ -1010,15 +1059,14 @@ body.lenta{padding-top:var(--portfolio-bar)}
     window.__cuts = ys.filter(y => !no.some(([a, b]) => y > a && y < b));
   }
 
-  if(!shot) page.style.zoom=Math.min(1,document.documentElement.clientWidth/1920);
+  const fit = () => { const scale=Math.min(1,document.documentElement.clientWidth/1920); page.style.zoom=scale; page.style.setProperty("--portfolio-scale",scale); };
+  if(!shot){fit();addEventListener("resize",fit,{passive:true});}
   async function go() {
     await document.fonts.ready;
     await Promise.all([...document.images].filter(i => shot || i.loading !== "lazy").map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
     cuts();
     if (!shot) {
       // как сайт: подогнать ширину под окно и плавно показывать блоки
-      const fit = () => { page.style.zoom = Math.min(1, document.documentElement.clientWidth / 1920); };
-      fit(); addEventListener("resize", fit);
       const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
       document.querySelectorAll(".proj-top, .cap-line, .lenta .area, .air, .blk > *:not(.hd)").forEach(el => { el.classList.add("rv"); io.observe(el); });
       // предметы коллажа «наклеиваются» по очереди
