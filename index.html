@@ -1,0 +1,1020 @@
+<!doctype html>
+<html lang="ru"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Портфолио 2026 — Ангелина Ардуванова</title><style>/* ===== Портфолио 2026 — стиль (v2: проще, больше воздуха) ===== */
+@font-face{font-family:Dela;src:url("./a029.ttf")}
+@font-face{font-family:Onest;src:url("./a032.ttf");font-weight:100}
+@font-face{font-family:Onest;src:url("./a028.ttf");font-weight:300}
+@font-face{font-family:Onest;src:url("./a034.ttf");font-weight:400}
+@font-face{font-family:Onest;src:url("./a030.ttf");font-weight:500}
+@font-face{font-family:Onest;src:url("./a031.ttf");font-weight:600}
+@font-face{font-family:Onest;src:url("./a033.ttf");font-weight:700}
+
+:root{
+  --paper:#EEECE8;      /* светлый «бумажный» фон */
+  --paper2:#E4E1DC;
+  --ink:#111112;        /* чёрный */
+  --coal:#1C1B1F;       /* тёмный для разделов */
+  --violet:#7B4DFF;     /* основной фиолетовый */
+  --lav:#C9B2F7;        /* лавандовый (из лого Lin's) */
+  --gray:#7A777E;
+  --line:rgba(17,17,18,.18);
+  --W:1920px; --H:1080px; --pad:80px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#2a2a2a}
+body{font-family:Onest,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+@page{size:1920px 1080px;margin:0}
+
+.slide{position:relative;width:var(--W);height:var(--H);overflow:hidden;background:var(--paper);
+  page-break-after:always;break-after:page;margin:0 auto 40px}
+@media print{ .slide{margin:0} html,body{background:none} }
+.solo .slide{display:none;margin:0} .solo .slide.on{display:block}
+
+/* текстура поверх фона — едва заметно */
+.slide::before{content:"";position:absolute;inset:0;background:url("./a058.webp") center/cover;
+  mix-blend-mode:multiply;opacity:.07;pointer-events:none;z-index:0}
+.slide::after{content:"";position:absolute;inset:0;background:url("./a164.webp") center/cover;
+  mix-blend-mode:multiply;opacity:.04;pointer-events:none;z-index:0}
+.slide>*{position:relative;z-index:1}
+.dark{background:var(--coal);color:#F2F0F5;--line:rgba(242,240,245,.22)}
+.dark::before{background-image:url("./a092.webp");mix-blend-mode:screen;opacity:.08}
+.dark::after{background-image:url("./a007.jpg");mix-blend-mode:screen;opacity:.04}
+
+/* шапка: имя — раздел — номер страницы (Dela Gothic One) */
+.hd{position:absolute!important;left:var(--pad);right:var(--pad);top:44px;display:flex;align-items:center;
+  font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;z-index:5}
+.hd>div:first-child{flex:1}
+.hd .c{flex:1;text-align:center;color:var(--gray)}
+.dark .hd .c{color:#9c98a3}
+.hd .r{flex:1;text-align:right}
+.hd .pg{font-family:Dela;font-weight:400;font-size:20px;letter-spacing:.02em;line-height:1}
+
+/* типографика */
+.dela{font-family:Dela;font-weight:400;line-height:.86;letter-spacing:-.01em;text-transform:uppercase}
+.grain{filter:url(#grain)}
+.stk{position:absolute;display:block;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.12))}
+.stk.in{position:relative;left:auto!important;top:auto!important}
+.stars{letter-spacing:.3em;font-size:22px;color:var(--violet)}
+.k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--gray)}
+.dark .k{color:#9c98a3}
+
+/* ---------- обложка ---------- */
+.cover .big1{position:absolute;left:68px;top:330px;font-size:430px}
+.cover .yr{position:absolute;right:var(--pad);top:150px;font-size:118px;color:var(--violet)}
+.cover .who{position:absolute;left:var(--pad);bottom:64px;font-size:15px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.cover .who i{font-style:normal;color:var(--violet);padding:0 .5em}
+.cover .stars{position:absolute;right:var(--pad);bottom:58px}
+
+/* ---------- обо мне ---------- */
+.about .ph{position:absolute;left:var(--pad);top:130px;width:540px;height:870px;background:#ccc center/cover;
+  filter:grayscale(1) contrast(1.05)}
+.about .ph::after{content:"";position:absolute;inset:0;background:var(--violet);mix-blend-mode:screen;opacity:.16}
+.about .tape{position:absolute;left:300px;top:106px;width:170px;height:46px;background:var(--lav);opacity:.92;transform:rotate(-7deg);z-index:3}
+.about .nm{position:absolute;left:720px;top:150px;font-size:100px}
+.about .cols{position:absolute;left:720px;right:var(--pad);top:470px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:46px 60px}
+.about h4{font-family:Dela;font-weight:400;font-size:19px;text-transform:uppercase;margin-bottom:14px;padding-bottom:10px;border-bottom:1.5px solid var(--ink)}
+.about li{font-size:18px;line-height:1.5;list-style:none}
+.about ul.two{columns:2;column-gap:20px}
+.about .ct{position:absolute;left:720px;right:var(--pad);bottom:70px;display:flex;justify-content:space-between;font-size:18px;font-weight:600;border-top:1.5px solid var(--ink);padding-top:20px}
+
+/* ---------- содержание ---------- */
+.contents .t{position:absolute;left:var(--pad);top:150px;font-size:150px;letter-spacing:.045em;line-height:1.08}
+.contents .stars{position:absolute;left:var(--pad);bottom:70px}
+.contents ol{position:absolute;right:var(--pad);bottom:96px;width:860px;list-style:none;border-top:1.5px solid var(--ink)}
+.contents li{display:flex;align-items:baseline;gap:28px;border-bottom:1px solid var(--line);padding:26px 0}
+.contents li .n{font-family:Dela;font-size:20px;color:var(--violet);width:52px}
+.contents li .s{font-family:Dela;font-size:44px;text-transform:uppercase;flex:1;line-height:1}
+.contents li .d{font-size:16px;color:var(--gray);width:300px}
+.contents li .p{font-family:Dela;font-size:18px}
+
+/* ---------- раздел ---------- */
+.section .num{position:absolute;right:56px;bottom:30px;font-family:Dela;font-size:440px;line-height:.8;
+  color:transparent;-webkit-text-stroke:1.5px rgba(242,240,245,.28)}
+.section .ttl{position:absolute;left:var(--pad);top:300px;display:flex;align-items:flex-end}
+.section .ttl .t{font-size:260px}
+.section .ttl.long .t{font-size:200px}
+.section .ttl.long .stk{margin-left:-20px;margin-bottom:-70px}
+.section .ttl .stk{margin-left:-30px;margin-bottom:-90px}
+.section .ds{position:absolute;left:var(--pad);bottom:80px;width:760px}
+.section .list{display:flex;flex-wrap:wrap;gap:8px 26px;margin:12px 0 22px;font-size:17px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.section .list span::before{content:"✶ ";color:var(--lav)}
+.section .txt{font-size:19px;line-height:1.5;color:#cfcbd6;max-width:620px}
+
+/* ---------- кейс ---------- */
+.case .info{position:absolute;left:var(--pad);top:132px;bottom:80px;width:430px;display:flex;flex-direction:column}
+.case .info .pn{font-family:Dela;font-size:18px;color:var(--violet);margin-bottom:16px}
+.case .info h2{font-family:Dela;font-weight:400;font-size:42px;line-height:1;text-transform:uppercase}
+.case .info .tags{margin-top:18px;font-size:15px;color:var(--gray);letter-spacing:.04em}
+.case .info .metas{margin-top:34px;border-top:1.5px solid var(--ink)}
+.case .info .meta{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid var(--line)}
+.case .info .meta .v{font-size:16px;font-weight:600;text-align:right}
+.case .info .sw{display:flex;gap:6px}
+.case .info .sw span{width:34px;height:34px;border:1.5px solid var(--ink);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+.case .info .tx{margin-top:auto;display:flex;flex-direction:column;gap:20px}
+.case .info .tx .k{margin-bottom:6px;color:var(--violet)}
+.case .info .tx p{font-size:17px;line-height:1.5}
+.area{position:absolute;top:132px;bottom:80px;right:var(--pad);left:590px;display:grid;gap:20px}
+.case.wide .area{left:var(--pad);top:168px}
+.case.wide .wtitle{position:absolute;left:var(--pad);right:var(--pad);top:112px;display:flex;align-items:baseline;gap:18px;z-index:3}
+.case.wide .wtitle .pn{font-family:Dela;font-size:18px;color:var(--violet)}
+.case.wide .wtitle .tt{font-size:15px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.case.wide .wtitle .sb{font-size:15px;color:var(--gray)}
+.cell{position:relative;overflow:hidden;background:var(--paper2);border-radius:4px}
+.cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cell.contain img{object-fit:contain;padding:var(--cp,0px)}
+.cell.nobg{background:none}
+.cell .cap{position:absolute;left:16px;bottom:14px;background:var(--paper);padding:6px 12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;border-radius:30px}
+
+/* раскладки */
+.L-one{grid-template:1fr/1fr}
+.L-duo{grid-template:1fr/1fr 1fr}
+.L-trio{grid-template:1fr/1fr 1fr 1fr}
+.L-four{grid-template:1fr/repeat(4,1fr)}
+.L-five{grid-template:1fr/repeat(5,1fr)}
+.L-wide2{grid-template:1fr/1.55fr 1fr}
+.L-grid4{grid-template:1fr 1fr/1fr 1fr}
+.L-grid6{grid-template:1fr 1fr/1fr 1fr 1fr}
+.L-grid8{grid-template:1fr 1fr/repeat(4,1fr)}
+.L-mosaic{grid-template:1fr 1fr/1.6fr 1fr}
+.L-mosaic>.cell:first-child{grid-row:1/3}
+.L-mosaicR{grid-template:1fr 1fr/1fr 1.6fr}
+.L-mosaicR>.cell:last-child{grid-row:1/3;grid-column:2}
+.L-mosaic3{grid-template:1fr 1fr/1.4fr 1fr 1fr}
+.L-mosaic3>.cell:first-child{grid-row:1/3}
+.L-top{grid-template:1.5fr 1fr/1fr 1fr 1fr}
+.L-top>.cell:first-child{grid-column:1/4}
+.L-bot{grid-template:1fr 1.5fr/1fr 1fr 1fr}
+.L-bot>.cell:last-child{grid-column:1/4}
+.L-c3m2{grid-template:444fr 368fr/812fr 444fr 444fr}
+.L-c3m2>.cell:first-child{grid-row:1/3}
+
+/* ---------- логотипы ---------- */
+.logos .ttl{position:absolute;left:var(--pad);top:120px;display:flex;align-items:flex-end}
+.logos .ttl .t{font-size:110px}
+.logos .ttl .stk{margin-left:-14px;margin-bottom:-36px}
+.logos .grid{position:absolute;left:var(--pad);right:var(--pad);top:330px;bottom:80px;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:20px}
+.logos .grid.n4{grid-template-columns:repeat(2,1fr)}
+.logos .lg{position:relative;border-radius:4px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.logos .lg img{max-width:64%;max-height:66%;object-fit:contain}
+.logos .lg .nm{position:absolute;left:18px;bottom:14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;opacity:.7}
+
+/* ---------- финал ---------- */
+.thanks .ttl{position:absolute;left:var(--pad);top:250px;display:flex;align-items:flex-end}
+.thanks .ttl .t{font-size:330px}
+.thanks .ttl .stk{margin-left:-50px;margin-bottom:-80px}
+.thanks .stars{position:absolute;right:var(--pad);top:150px;font-size:30px;color:var(--lav)}
+.thanks .ct{position:absolute;left:var(--pad);right:var(--pad);bottom:72px;display:grid;grid-template-columns:repeat(4,1fr);gap:40px;border-top:1.5px solid #F2F0F5;padding-top:24px}
+.thanks .ct .k{color:var(--lav);margin-bottom:8px}
+.thanks .ct .v{font-size:24px;font-weight:600}
+
+.todo{outline:3px dashed #ff3b6b;outline-offset:4px}
+
+/* ===== Портфолио одной лентой (поверх стиль.css) ===== */
+html,body.lenta{background:#1a191d}
+/* одна сплошная бесшовная текстура на всю ленту (собирается в _кэш/лента_фон.jpg) */
+#page{position:relative;width:1920px;margin:0 auto;background:var(--paper) url("./a138.webp") 0 0/1920px auto repeat-y;overflow:hidden}
+
+.lenta .slide{margin:0;background:transparent;break-after:auto;page-break-after:auto;z-index:1}
+.lenta .slide:not(.dark)::before,.lenta .slide:not(.dark)::after{display:none}
+.lenta .hd .pg,.lenta .hd .c{visibility:hidden}
+.lenta .slide:not(.cover) .hd{display:none}   /* имя в шапке — только на обложке */
+
+/* тёмные разделы — «оторванные» полосы, заходят на соседей */
+.lenta .torn{background:var(--coal);margin:-34px 0;z-index:3;filter:none}
+
+/* ---------- листы проектов: каждый в цветах своего бренда, с рваным верхом ---------- */
+.sht{position:relative;margin-top:-56px;--fg:var(--ink);--ac:var(--violet);
+  filter:drop-shadow(0 -10px 16px rgba(0,0,0,.16))}
+.sht.dark-w{--ac:var(--lav)}
+.sheet{position:relative;background:var(--bg) url("./a138.webp") 0 0/1920px auto;background-blend-mode:multiply;color:var(--fg)}
+.sht.dark-w .sheet{color:var(--fg,#F2F0F5);--ink:var(--fg,#F2F0F5);--gray:#A6A1AE;--line:rgba(242,240,245,.2)}
+.sht.dark-w .sheet::before{content:"";position:absolute;inset:0;background:url("./a092.webp") center/1920px auto repeat;
+  mix-blend-mode:screen;opacity:.07;pointer-events:none}
+.sht.dark-w{--fg:#F2F0F5}
+.sheet>*{position:relative}
+.logos-sheet .slide{background:transparent}
+.logos-sheet{padding-top:40px}
+.lenta .torn+.sht,.lenta .tick-w+.sht{margin-top:-60px}
+
+/* ---------- проект ---------- */
+.proj{padding:230px var(--pad) 260px}
+.proj-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:90px;margin-bottom:90px;align-items:end}
+.proj-top.rev .l{order:2;text-align:right}
+.proj-top.rev .r{order:1}
+.proj-top .pn{display:inline-block;position:relative;font-family:Dela;font-size:30px;color:var(--ac);margin:0 34px 34px}
+.proj-top h2{font-family:Dela;font-weight:400;font-size:110px;line-height:.92;text-transform:uppercase;letter-spacing:-.01em}
+.proj-top .tags{margin-top:28px;font-size:18px;color:var(--gray);letter-spacing:.04em}
+.proj-top .tx{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.proj-top .tx .k,.sht .k{color:var(--ac)}
+.proj-top .tx p{font-size:18px;line-height:1.55}
+.proj-top .metas{margin-top:40px;border-top:1.5px solid var(--ink)}
+.proj-top .meta{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid var(--line)}
+.proj-top .meta .v{font-size:17px;font-weight:600;text-align:right}
+.proj-top .sw{display:flex;gap:6px}
+.proj-top .sw span{width:34px;height:34px;border:1.5px solid var(--ink);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+
+/* маркерная обводка номера проекта */
+.oval{position:absolute;left:-34px;top:-24px;width:calc(100% + 68px);height:calc(100% + 48px);overflow:visible;pointer-events:none}
+.oval path{fill:none;stroke:var(--ac);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+
+/* галереи: плотные сетки впритык, герой — на всю ширину */
+.lenta .area{position:relative;inset:auto;top:auto;left:auto;right:auto;bottom:auto;display:grid;gap:16px}
+.lenta .area.dense{gap:8px}
+.lenta .area .cell{border-radius:2px}
+.sht.dark-w .cell:not(.nobg){background:rgba(255,255,255,.05)}
+.lenta .area.bleed{margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad));gap:0}
+.lenta .area.bleed .cell{border-radius:0}
+.cap-line{display:flex;align-items:baseline;gap:18px;margin:130px 0 30px}
+.cap-line .pn{font-family:Dela;font-size:20px;color:var(--ac)}
+.cap-line .tt{font-size:16px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.cap-line .sb{font-size:16px;color:var(--gray)}
+
+/* коллаж из вырезанных мокапов */
+.collage{position:relative}
+.co{position:absolute;margin:0;transform:rotate(var(--r))}
+.co img{display:block;width:100%}
+.co.sh img{filter:drop-shadow(0 26px 30px rgba(0,0,0,.25))}
+.co.flat img{box-shadow:0 24px 50px rgba(0,0,0,.28),0 3px 8px rgba(0,0,0,.18)}
+.co figcaption{position:absolute;left:0;bottom:-34px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--gray)}
+.cross{position:absolute;left:0;top:0;width:100%;height:0;z-index:5}
+/* скотч */
+.tp{position:absolute;left:50%;top:-22px;width:170px;height:48px;transform:translateX(-50%) rotate(-5deg);
+  background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,.04)),rgba(232,226,208,.72);
+  box-shadow:0 2px 4px rgba(0,0,0,.12);
+  clip-path:polygon(0 8%,4% 0,9% 10%,14% 1%,20% 9%,26% 0,100% 0,100% 0,96% 12%,100% 25%,97% 40%,100% 55%,96% 70%,100% 86%,97% 100%,90% 92%,84% 100%,0 100%,3% 84%,0 66%,4% 50%,0 33%,3% 18%)}
+
+/* «воздух»: одна цифра на пустом поле */
+.air{display:flex;align-items:flex-end;gap:40px;margin:150px 0 30px;padding-left:4%}
+.air.r{justify-content:flex-end;padding:0 4% 0 0}
+.air .n{font-size:300px;line-height:.78;color:var(--ac)}
+.air .t{max-width:330px;font-size:22px;line-height:1.35;font-weight:600;padding-bottom:10px}
+
+/* бегущая лента поперёк стыка */
+.tick-w{position:relative;height:0}
+.tick{position:absolute;left:-120px;width:2160px;top:-62px;height:112px;background:var(--violet);color:#F2F0F5;
+  transform:rotate(var(--rot));overflow:hidden;display:flex;align-items:center;box-shadow:0 14px 30px rgba(0,0,0,.22)}
+.tick-w.fin .tick{top:-30px}
+.tick .run{display:flex;align-items:center;white-space:nowrap;font-size:50px;text-transform:uppercase;letter-spacing:.01em;
+  animation:run 38s linear infinite}
+.tick .run span{padding:0 26px}
+.tick .run b{font-weight:400;font-size:38px;opacity:.85}
+@keyframes run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.still .tick .run{animation:none;transform:translateX(-7%)}
+
+/* обложка: стикеры чуть «дрожат», как покадровая анимация */
+body:not(.still) .cover .stk,body:not(.still) .thanks .stk{animation:jit 1.1s steps(1) infinite}
+@keyframes jit{0%{translate:0 0;rotate:0deg}33%{translate:1px -1px;rotate:.6deg}66%{translate:-1px 1px;rotate:-.5deg}}
+
+/* ---------- футболки, которые крутятся ---------- */
+.spin-stage{position:relative;height:1120px;perspective:2600px;margin-top:-20px}
+.spin-word{position:absolute;left:50%;top:190px;transform:translateX(-50%);font-size:236px;white-space:nowrap;
+  color:transparent;-webkit-text-stroke:2px rgba(17,17,18,.13);letter-spacing:.02em;z-index:0}
+.tee{position:absolute;margin:0;z-index:2}
+.tee.c{width:700px;left:calc(50% - 350px);bottom:110px;z-index:3}
+.tee.l,.tee.r{width:520px;bottom:230px}
+.tee.l{left:60px} .tee.r{right:60px}
+.tee.l .tee-rot img,.tee.r .tee-rot img{filter:brightness(.93)}
+.tee-float{animation:bob 5s ease-in-out infinite;animation-delay:var(--d)}
+.tee-rot{position:relative;aspect-ratio:1/1.06;transform-style:preserve-3d;
+  animation:spin 9s infinite;animation-delay:var(--d)}
+.tee-rot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.tee-rot img.b{transform:rotateY(180deg)}
+.tee-sh{height:46px;margin:-6px auto 0;width:78%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(17,17,18,.34),rgba(17,17,18,0));
+  animation:shadow 9s infinite;animation-delay:var(--d)}
+.tee figcaption{margin-top:22px;text-align:center}
+.tee figcaption b{font-family:Dela;font-weight:400;font-size:22px;text-transform:uppercase}
+.tee.l figcaption b,.tee.r figcaption b{font-size:18px}
+.spin-hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);font-size:13px;letter-spacing:.2em;
+  text-transform:uppercase;font-weight:600;color:var(--gray)}
+/* перёд (держим) -> плавный поворот -> спина (держим) -> поворот обратно */
+@keyframes spin{
+  0%,28%{transform:rotateY(0deg);animation-timing-function:cubic-bezier(.6,0,.3,1)}
+  50%,78%{transform:rotateY(180deg);animation-timing-function:cubic-bezier(.6,0,.3,1)}
+  100%{transform:rotateY(360deg)}}
+@keyframes shadow{
+  0%,28%{transform:scaleX(1);opacity:1;animation-timing-function:cubic-bezier(.6,0,.3,1)}
+  39%{transform:scaleX(.42);opacity:.6;animation-timing-function:cubic-bezier(.6,0,.3,1)}
+  50%,78%{transform:scaleX(1);opacity:1;animation-timing-function:cubic-bezier(.6,0,.3,1)}
+  89%{transform:scaleX(.42);opacity:.6;animation-timing-function:cubic-bezier(.6,0,.3,1)}
+  100%{transform:scaleX(1);opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.tee:hover .tee-rot,.tee:hover .tee-sh,.tee:hover .tee-float{animation-play-state:paused}
+/* статичная картинка (JPG / Behance): спинами — там главный принт, чуть под углом */
+.still .tee-rot,.still .tee-sh,.still .tee-float{animation:none}
+.still .tee-rot{transform:rotateY(180deg)}
+.still .tee.l .tee-rot{transform:rotateY(162deg)} .still .tee.r .tee-rot{transform:rotateY(198deg)}
+
+/* ---------- как сайт: плавное появление при прокрутке ---------- */
+.rv{opacity:0;transform:translateY(60px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+.co.rv{transform:rotate(calc(var(--r) + 4deg)) scale(1.06) translateY(40px);transition-duration:.8s}
+.co.rv.on{transform:rotate(var(--r))}
+@media (prefers-reduced-motion:reduce){.tick .run,.tee-rot,.tee-sh,.tee-float,.cover .stk,.thanks .stk{animation:none!important}
+  .rv{opacity:1;transform:none;transition:none}}
+.collage+.area,.area+.area,.air+.area{margin-top:70px}
+
+/* обложка: подпись и звёздочки уходят в бегущую ленту на стыке с «обо мне» */
+.lenta .cover .who,.lenta .cover .stars{display:none}
+.tick-w.cov .tick{top:-40px}
+
+/* открытия разделов в ленте ниже, без пустой тёмной середины */
+.lenta .section{height:900px}
+.lenta .section .ttl{top:220px}
+/* «было / стало» — подписи заметнее */
+.lenta .cell .cap{left:20px;bottom:20px;font-size:14px;padding:8px 16px;background:var(--ink);color:var(--bg,#fff)}
+/* подпись раздела и контурная цифра выше бегущей ленты */
+.lenta .section .ds{bottom:170px}
+.lenta .section .num{bottom:150px}
+.lenta .proj.logos-after{padding:0 var(--pad) 200px}
+/* логотипы: вместо плоских плашек — мокапы ниже */
+.lenta .logos-sheet .slide.logos .grid{display:none}
+.lenta .logos-sheet .slide.logos{height:420px}
+
+#page,.sheet{background-image:linear-gradient(#eeece8bf,#eeece8bf),url("./a138.webp")}
+.sheet{background-image:url("./a138.webp")}
+.about .nm{top:137px}
+.about .intro{position:absolute;left:720px;right:95px;top:446px;font-size:35px;font-weight:500;line-height:1.28;letter-spacing:-.02em}
+.about .cols{top:635px;grid-template-columns:1.1fr 1fr;gap:62px}
+.about .cols h4{font-size:23px;margin-bottom:19px}
+.about .cols p{font-size:24px;line-height:1.32;margin-bottom:12px}
+.about .cols b{font-weight:600}
+.about .cols .job{display:grid;grid-template-columns:152px 1fr;gap:10px}
+.about .cols .job span{font-size:22px;font-weight:600;color:#6435d3}
+.about .ct{font-size:23px;bottom:76px}
+.ct a{color:inherit;text-decoration:none}
+.ct a:hover{text-decoration:underline}
+.thanks .ct .v{font-size:33px}
+.thanks .ct .k{font-size:23px}
+.thanks .ct{bottom:105px}
+.thanks .inv{position:absolute;left:80px;bottom:307px;font-size:40px;font-weight:500;letter-spacing:-.02em}
+.thanks .inv a{color:var(--lav);text-decoration:none}
+@media screen{html,body.lenta{overflow-x:hidden}}
+
+.contents ol{right:calc(var(--pad) + 60px)}
+
+.navrow{position:relative}
+.navrow a{position:absolute;inset:0}
+.navrow:hover .s{color:var(--violet)}
+.ufd{width:294px;height:176px;overflow:hidden;position:relative;margin:0 0 42px}
+.ufd img{position:absolute;width:294px;top:-59px;left:0}
+#part1 .ttl .stk{margin-bottom:-59px}
+#part4 .ttl .stk{margin-bottom:-68px}
+
+#part1 .ttl .stk{margin-left:-52px;margin-bottom:-88px}
+.logos .ttl .stk{margin-left:-29px;margin-bottom:-53px}
+#part4 .ttl .stk{margin-left:-56px;margin-bottom:-92px}
+.thanks .ttl .stk{margin-left:-61px;margin-bottom:-104px}
+.ufd{width:374px;height:228px;margin:0 40px 49px auto;transform:rotate(-9deg)}
+.ufd img{width:374px;top:-73px}
+
+.lenta .logos .ttl{top:103px}
+.lenta .logos .ttl .t{font-size:165px}
+.lenta .logos .ttl .stk{width:326px!important;height:143px!important;margin-left:-27px;margin-bottom:-54px}
+.ufd{display:flex;align-items:center;justify-content:center;gap:40px;width:100%;height:228px;transform:none;margin:0 0 49px;overflow:visible}
+.ufd::before,.ufd::after{content:"";flex:1;height:1.5px;background:var(--ink);opacity:.4}
+.ufd img{position:static;width:338px;height:338px;display:block}
+
+.forum-y,.forum-i{display:inline-block;position:relative;vertical-align:baseline}
+.forum-y{clip-path:inset(14px 0 -12px 0)}
+.forum-i{color:transparent}
+.forum-i::before,.forum-i::after{position:absolute;inset:0;color:#F2F0F5;pointer-events:none}
+.forum-i::before{content:'И'}
+.forum-i::after{content:'Й';clip-path:inset(-18px 0 64px 0);transform:translateY(-5px)}
+
+.remaining8 .cell img{object-fit:cover}
+.remaining8 .cell{background:transparent}
+.lenta .area.remaining8{max-width:1340px;margin:auto;gap:24px}
+
+.mdm-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:90px}
+.mdm-side .cap-line{margin:0 0 30px}
+.lenta .area.mdm-pages{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mdm-pages img{display:block;width:100%;height:291px;object-fit:contain}
+
+.lenta .area.ornament11{display:block;margin-top:178px}
+.ornhead{display:flex;align-items:center;gap:65px;margin:0 0 78px 34px}
+.ornhead .pn{position:relative;font:30px Dela;color:var(--ac)}
+.ornhead h2{font-size:98px}
+.ornrow{display:grid;grid-template-columns:590px 542px 548px;gap:40px;height:590px}
+.ornrow button{background:transparent;cursor:zoom-in;border:none;padding:0;display:block;width:100%;height:100%;min-height:0}
+.ornrow img{display:block;width:100%;height:100%;object-fit:contain}
+.ribbons11{display:grid;grid-template-rows:181px 181px 182px;gap:23px}
+#ornzoom{margin:auto;border:0;background:transparent;overflow:visible}
+#ornzoom::backdrop{background:rgba(12,10,19,.93)}
+#ornzoom img{display:block;width:91vw;height:80vh;object-fit:contain;cursor:zoom-out}
+#ornzoom button{position:fixed;top:12px;right:16px;background:none;color:white;border:0;font:38px Arial;cursor:pointer;width:48px;height:48px}
+body:has(#ornzoom[open]){overflow:hidden}
+
+.lenta .area.scene12{display:block;position:relative;overflow:visible}
+.view12{position:absolute;background:transparent;border:0;padding:0;cursor:zoom-in}
+.m0{clip-path:inset(16% 9% 12% 15%)}
+.m2{clip-path:inset(10% 0 8% 4%)}
+.m1{clip-path:inset(4% 0 1% 3%)}
+.m5{clip-path:inset(13% 0 8% 0)}
+.m8{clip-path:inset(12% 9%)}
+.m4{mask-image:linear-gradient(to left,transparent,#000 6%)}
+.view12 img{display:block;width:100%;height:auto}
+.lenta .area.macro12{margin:0 0 0 -80px;width:1920px;overflow:hidden}
+.calendar12{background-image:linear-gradient(to bottom,#231f31 0%,#353044 19%,#bbb7cf 34%,#dfdeeb 76%,#bbb7cf 100%),url("./a138.webp");background-blend-mode:multiply;background-color:transparent;padding-bottom:172px}
+.sht.dark-w .calendar12::before{opacity:.075}
+.ornamentPaper{padding:162px 80px 190px}
+.ornamentPaper .area.ornament11{margin:0}
+.ornrow{grid-template-columns:590px 542px 526px;column-gap:40px}
+.ornrow>button:last-child{transform:translateX(14px)}
+#ornzoom:has(.paper12){background:#d6d4df}
+
+.tshirt13{padding-bottom:56px}
+.m0 img,#ornzoom img.september{filter:url(#sept13)}
+.m8{clip-path:inset(15% 16% 12% 18%)}
+.lenta .area.inside12{margin-top:62px}
+.months12 .m0{clip-path:inset(16% 9% 12% 15%)}
+
+.guide14{padding-bottom:56px}
+.anime14{font-size:21px;font-weight:400;line-height:1.35;color:#bbb5cb;letter-spacing:.01em;margin:0 0 2px auto;align-self:flex-end}
+.lenta .travel14+.area.travel14{margin-top:0}
+.travel14 .m8{clip-path:inset(18% 17% 15% 16%)}
+.travel14 .m8{transform:rotate(8deg)}
+.travel14 .m5{transform:rotate(14deg)}
+.travel14 .m3{transform:rotate(1deg)}
+.months12 .m0{clip-path:inset(18% 4% 12% 18%);mask-image:linear-gradient(to right,black 77%,transparent 93%)}
+.months12 .m1{clip-path:inset(6% 1% 4% 4%);transform:rotate(-4deg);transform-origin:43% 11%}
+
+.lenta .area.kt16{grid-template-columns:1.28fr 1fr;grid-template-rows:525px 525px;gap:12px}
+.kt16 .k1{grid-row:span 2}
+.lenta .area.kb16{grid-template-columns:1fr 1fr;grid-template-rows:590px;gap:12px;margin-top:12px}
+.view12.book16{overflow:hidden;position:relative;background:#dfe1e1;border-radius:3px}
+.book16 img{height:100%;object-fit:cover}
+.book16.k1 img{object-position:55% 50%}
+.book16.k3 img{transform:scale(1.02)}
+.book16.k2 img,.book16.k0 img,.book16.k4 img{transform:scale(1.12)}
+.cell img.kp16{object-position:50% 50%}
+
+.line17{display:grid;gap:14px;position:relative;margin:14px 0}
+.tile17{display:block;position:relative;overflow:hidden;width:100%;height:100%;min-width:0;min-height:0;border-radius:6px;box-sizing:border-box}
+.tile17 img{display:block;width:100%;height:100%;object-fit:cover}
+.tile17.fit img,.pages17 img{object-fit:contain}
+.pages17 .tile17{background:#fff}
+.tall{grid-row:span 2}
+.sand img,.tile17.sand img{filter:sepia(.44) saturate(.88) brightness(1.02)}
+.rose img{filter:sepia(.55) hue-rotate(317deg) saturate(1.6)}
+.pink img{filter:sepia(.4) hue-rotate(285deg) saturate(1.45)}
+.rose img{transform:scale(1.13)}
+.rose .tall img{transform:scale(1.05)}
+.guide14{padding-bottom:177px}
+.name17{display:flex;justify-content:space-between;align-items:baseline;color:white;font-size:22px;border-top:2px solid #ffffff80;padding:18px 0 12px;margin-top:68px}
+.name17:first-child{margin-top:0}
+.name17 strong{font:36px Dela}
+.frag img{position:absolute;width:201%;height:201%;max-width:none;object-fit:fill}
+.f0 img,.f1 img{top:0}.f2 img,.f3 img{bottom:0}.f0 img,.f2 img{left:0}.f1 img,.f3 img{right:0}
+.stage17{height:950px;overflow:hidden;border-radius:7px;isolation:isolate}
+.mac17{position:absolute;left:45px;top:66px;width:1296px;height:829px;filter:drop-shadow(5px 25px 20px #11122444)}
+.mac17:before{content:'';position:absolute;inset:0;background:url(./a005.jpg) -271.4px -271.4px/1840px 1380px;clip-path:polygon(6.7% 94%,6.7% 5%,7% 2%,9% 0,91% 0,93% 2%,93.4% 5%,93.4% 94%,100% 94%,100% 98%,96% 99.6%,4% 99.6%,0 98%,0 94%)}
+.mac17 .tile17{left:104px;top:19px;width:1087px;height:709px;background:#121216}
+.mac17 img{object-fit:contain}
+.phone17{border:10px solid #111116;border-radius:49px;box-shadow:0 0 0 3px #8b8b92,0 0 0 5px #282733,8px 26px 35px #0f102536;background:#111}
+.phone17 img{object-position:center top}
+.main17{position:absolute;width:368px;height:775px;right:99px;top:97px;transform:rotate(6deg)}
+.phones17{gap:34px;padding:8px 6px}
+.portrait img{object-position:50% 32%}
+
+.sand img{filter:url(#caramel)}
+.rose img{filter:url(#paperrose);transform:scale(1.05)}
+.rose .tall img{transform:scale(.99)}
+.pink img{filter:url(#blush)}
+.pink .tile17:last-child img{transform:scale(1.15)}
+.pink .tile17:nth-child(2) img{transform:scale(1.13)}
+.rose .tall{background:#ffdfd2}
+.rose .tall img{transform:none}
+#ornzoom:has(.paper12){background:transparent}
+.mac17 .tile17 img{object-fit:fill}
+.stage17 .phone17{right:78px;transform:rotate(4deg)}
+.mac17{transform:scaleY(.895);transform-origin:center}
+.mac17 .tile17 img{object-fit:contain;transform:scaleY(1.117)}
+.stage17 .main17{width:333px;height:698px;top:129px;right:95px}
+.phones17 .phone17{height:auto;align-self:center;aspect-ratio:0.477}
+
+.line17.glass18{box-sizing:border-box;margin:46px auto 0;padding:16px;gap:12px;border-radius:26px;background:linear-gradient(123deg,#ffffff4a,#ffffff19 58%,#ffffff34);border:1.5px solid #ffffff80;box-shadow:inset 0 2px 3px #ffffff38,0 12px 32px #170e300c;backdrop-filter:blur(13px)}
+.dark-w .glass18{background:linear-gradient(132deg,#ffffff22,#ffffff0d);border-color:#ffffff38}
+.glass18 .tile17{border-radius:11px}
+.pair18{height:688px;display:flex;align-items:center;justify-content:center;gap:87px}
+.spread18{display:flex;width:705px;height:497px;box-shadow:0 6px #bdbcbc,0 10px #eee,0 13px #bdbbbb,0 30px 38px #0007}
+.spread18 .tile17{border-radius:2px;background:white}
+.spread18 .tile17:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0002,transparent 11%,transparent 65%,#fff5 82%,#0004 100%);pointer-events:none}
+.spread18 .tile17+button:after{transform:scaleX(-1)}
+.mag18 button{background:white}
+.lenta .logos .ttl .stk{width:374px!important;height:164px!important;margin-bottom:-39px;margin-left:-27px}
+.travel18 .green18 img{transform:scale(1.44)}
+.travel18 .tile17:first-child img{transform:scale(1.09)}
+.line17.travel18,.line17.macro18{margin-top:32px}
+.cut18,.ufirst{overflow:visible;filter:drop-shadow(3px 14px 9px #24161c39) drop-shadow(0 3px 2px #15132033)}
+.cut18 img{object-fit:fill;clip-path:var(--shape);transform:translateY(var(--dy)) scale(var(--scale))}
+.glass18.book18,.glass18.ufd18{padding:24px;gap:24px}
+.line17.ufd18{grid-template-columns:1.48fr 1fr!important}
+.ufirst{grid-row:span 2;display:grid;place-items:center}
+.ufirst img{width:100%;height:auto;clip-path:polygon(33.5% 7%,44% 11%,34.5% 37.5%,24% 33%,33.5% 7%,48% 12.5%,58% 15.5%,64% 18.5%,70% 20%,80% 25.6%,72% 52.6%,39% 37.5%,48% 12.5%,33.5% 7%,24% 34%,34.5% 38%,27% 62%,13.6% 62.4%,24% 34%,33.5% 7%,37% 37.5%,46% 46%,36% 74.4%,24.5% 68.5%,37% 37.5%,33.5% 7%,49% 46%,83% 60.5%,75% 90.5%,39% 74.5%,49% 46%,33.5% 7%);transform:scale(1.33)}
+.cal18{height:2370px;position:relative}
+.sht .calendar12{background-image:linear-gradient(165deg,#262334 12%,#736b88 37%,#ccc5df 76%,#e0dbed),url(./a138.webp)}
+.tea18{width:1520px;margin:auto}
+.devices18{position:relative;isolation:isolate}
+.unit18{box-sizing:border-box;position:absolute;display:block;background:linear-gradient(133deg,#f3f5fa,#5b5c62 20%,#dddde0 54%,#858589 77%,#e8e7e9);padding:4px;box-shadow:0 3px 1px #52545b,0 10px 12px #100e251c,0 37px 52px -13px #100b2944}
+.unit18 .screen18{width:100%;height:100%;border:10px solid #101012;background:#101012}
+.screen18 img{object-fit:cover;object-position:50% var(--offset)}
+.laptop18{border-radius:32px 32px 10px 10px;aspect-ratio:1.692;padding-bottom:24px;background:linear-gradient(#999,#444 95%,#171719 95%)}
+.laptop18 .screen18{border-radius:28px 28px 3px 3px;border-width:15px 15px 10px}
+.laptop18:after{content:'';position:absolute;left:-9%;width:118%;bottom:-27px;height:36px;border-radius:3px 3px 65px 65px/3px 3px 25px 25px;background:linear-gradient(180deg,#ffffff69,transparent 20%,#0001 40%,#0009 95%),linear-gradient(90deg,#96969a,#f8f8f8 1%,#969699 3%,#e7e7e8 12%,#aaaaaf 87%,#ececee 97%,#747579 99%,#ccc);box-shadow:0 16px 14px -9px #0f092452}
+.laptop18:before{content:'';position:absolute;bottom:-6px;left:40%;width:20%;height:14px;z-index:2;background:linear-gradient(90deg,#67676a,#ddd 7%,#ccc 94%,#777);border-radius:0 0 15px 15px}
+.mobile18{aspect-ratio:.479;border-radius:16% / 7.7%;padding:5px}
+.mobile18 .screen18{border-radius:15% / 7.3%;border-width:8px}
+.mobile18:after{content:'';position:absolute;bottom:3%;width:31%;left:34.5%;height:4px;border-radius:10px;background:#8888}
+.tablet18{aspect-ratio:.74;border-radius:31px}
+.tablet18 .screen18{border:18px solid #111;border-radius:27px}
+.longs18{align-items:center}
+.longs18 .long18{height:auto}
+.long18 img{height:auto;width:100%}
+.compare18{margin:90px auto 0;width:1570px}
+.line17.shirt18{margin:35px auto 0;width:1520px;gap:15px}
+.wink18{width:168px;position:relative;bottom:-78px;left:10px;transform:rotate(-5deg);filter:drop-shadow(0 5px 3px #0005)}
+#ornzoom:has(img.tallzoom){overflow:auto;max-height:90vh}
+#ornzoom img.tallzoom{height:auto;width:min(94vw,1100px);max-height:none}
+
+.ufirst img{clip-path:url(#fly18);transform:scale(1.30)}
+.cal18{height:2770px}
+.cal18 .m0{mask-image:linear-gradient(to right,#000 76%,transparent 93%)}
+.longs18{grid-template-columns:0.19205fr 0.21451fr 0.26425fr 0.23961fr!important;grid-auto-rows:auto!important;align-items:start}
+.longs18 .tile17{min-width:0}
+.line17.shirt18 .tile17:nth-child(4) img,.line17.shirt18 .tile17:last-child img{object-fit:contain;background:#777}
+.devices18 .mobile18{box-shadow:0 0 0 1px #343137,1px 5px 2px #38363a,0 19px 24px #12101f35}
+.longs18{grid-template-columns:192.05fr 214.51fr 264.25fr 239.61fr!important}
+
+.pane19{position:relative;display:grid;place-items:center;min-height:0;min-width:0;overflow:hidden;border:1.6px solid #fff9;border-radius:20px;background:linear-gradient(135deg,#fff5,#ffffff16 66%,#ffffff38);backdrop-filter:blur(16px);box-shadow:inset 0 2px 3px #ffffff42,0 13px 28px -14px #301d3025}
+.md19{width:1600px;margin:0 auto;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:363px 363px;gap:17px}
+.md19 .pane19:first-child,.ufd19 .pane19:first-child{grid-row:span 2}
+.piece19{position:absolute;height:auto;overflow:visible;width:116%;filter:drop-shadow(3px 14px 10px #1c18222d) drop-shadow(0 3px 3px #1712172c)}
+.piece19 img{width:100%;height:auto}
+.piece19.p0{width:196%;left:0;bottom:0}
+.piece19.p2,.piece19.p4{width:110%}
+.piece19.p3{width:117%;bottom:0;right:0}
+.piece19.p5{width:114%;transform:rotate(15deg)}
+.piece19.p6{width:116%;bottom:0;left:0}
+.piece19.p7{width:124%}
+.piece19.p8,.piece19.p9{width:138%}
+.line17.mdpages19{width:1760px;grid-template-columns:repeat(4,1fr);grid-auto-rows:299px;margin:54px auto 0}
+.pair18{height:745px;gap:10px}
+.mag19{width:820px;height:auto;overflow:visible;filter:drop-shadow(0 36px 22px #0008) drop-shadow(1px 5px 4px #0006);transform:perspective(1780px) rotateX(29deg) rotateZ(-10deg) rotateY(4deg)}
+.mag19+button{transform:perspective(1630px) rotateX(25deg) rotateZ(9deg) rotateY(-5deg)}
+.mag19 img{height:auto}
+.lenta .logos .ttl .stk{width:350px!important;height:154px!important;margin-left:-44px;margin-bottom:-37px}
+.line17.travel18{width:1760px!important;padding:10px;gap:0;grid-auto-rows:630px!important;overflow:hidden}
+.travel18 .tile17{overflow:visible}
+.travel18 .tile17:first-child img{transform:scale(1.19)}
+.travel18 .green18 img{transform:scale(1.64) translateX(-1%)}
+.travel18+.travel18 .tile17:first-child img{transform:scale(1.155)}
+.travel18+.travel18 .tile17:last-child img{transform:scale(1.16)}
+.line17.macro19{width:1920px;margin:56px -80px 0;height:1280px;display:block}
+.macro19 .tile17{border-radius:0}
+.sheet.guide14{padding-bottom:0}
+.line17.books19,.line17.ufd19{margin:0 auto;width:1700px;gap:20px;grid-template-columns:1fr 1fr;grid-template-rows:600px 600px}
+.books19 .cut18,.ufd19 .cut18{width:100%;height:auto;aspect-ratio:4/3;position:absolute;filter:drop-shadow(3px 15px 11px #25182232) drop-shadow(0 3px 2px #19151c3d)}
+.books19 .pane19:first-child .cut18{width:88%}
+.books19 .pane19:first-child img{transform:translate(-2%,-3%) scale(1.34)}
+.books19 .pane19:not(:first-child) img{transform:translateY(-1%) scale(1.2)}
+.line17.ufd19{grid-template-columns:1.34fr 1fr;grid-template-rows:472px 472px}
+.ufd19 .ufirst{width:100%;height:auto}
+.ufd19 .pane19:nth-child(2) img{transform:translateY(-2%) scale(1.13)}
+.ufd19 .pane19:nth-child(3) img{transform:scale(1.25)}
+.cal18{height:2650px}
+.cal18 .tile17:first-child{width:72%!important;height:32%!important;left:-1%!important;top:-1%!important}
+.cal18 .tile17:nth-child(2){top:25%!important;left:21%!important;height:36%!important}
+.cal18 .tile17.m0{top:46%!important;left:-20%!important;width:130%!important;height:61%!important}
+.line17.adaptive19{width:1710px;height:963px;display:block;overflow:hidden;border-radius:21px;margin:0 auto}
+.mobileShow19{height:1000px;display:flex;align-items:center}
+.line17.mobilePages19{grid-template-columns:repeat(4,minmax(0,1fr));width:1360px;gap:13px;padding:20px;grid-auto-rows:692px;margin:0 0 0 14px}
+.mobilePages19 .tile17{border-radius:14px}
+.mobilePages19 img{object-fit:cover}
+.devices18 .phone19{right:42px;width:430px;transform:perspective(2300px) rotateY(-11deg) rotateZ(5deg);box-shadow:inset 3px 0 2px #fff9,-5px 1px 2px #aaa9ab,-9px 2px 0 #37343e,-12px 3px 2px #808089,-19px 24px 42px #11101e40,-9px 10px 12px #11101e38;--offset:0%}
+.phone19:before{content:'';position:absolute;z-index:3;top:2.6%;left:36%;width:28%;height:3.3%;border-radius:30px;background:radial-gradient(circle at 87% 48%,#2d3747 2%,#141420 6%,#0a0a0d 7%)}
+.phone19 .screen18{border-width:10px}
+.lenta .area.compare18{width:1760px;margin:105px auto 0}
+.compare18 .cell{padding:0!important}
+.line17.tops19{width:1590px;grid-template-columns:1.08fr 1fr;grid-template-rows:520px 520px;gap:18px;margin:40px auto 100px}
+.tops19 .tile17:nth-child(3) img{object-position:center 36%}
+.wink18{left:36px}
+
+.p0 img{clip-path:url(#md190)}.p1 img{clip-path:url(#md191)}.p2 img{clip-path:url(#md192)}.p3 img{clip-path:url(#md193)}.p4 img{clip-path:url(#md194)}.p5 img{clip-path:url(#md195)}.p6 img{clip-path:url(#md196)}.p7 img{clip-path:url(#md197)}.p8 img{clip-path:url(#md198)}.p9 img{clip-path:url(#md199)}
+.md19 .piece19.p0{width:133%;left:0;bottom:0}
+.md19 .piece19.p5{width:185%;transform:none;left:-32%;bottom:-1%}
+.md19 .piece19.p9{width:130%;transform:translateY(-1.5%)}
+.ufd19 .pane19:nth-child(3) img{transform:translate(-3%,1%) scale(1.02)}
+.cal18 .tile17.m0{left:-8%!important}
+.lenta .area.compare18{margin-top:30px; margin-bottom:75px}
+body:not(.still) .thanks .wink18{animation:jit 1.1s steps(1) infinite}
+@media(prefers-reduced-motion:reduce){.thanks .wink18{animation:none!important}}
+.devices18 .mobile18{aspect-ratio:.441;container-type:inline-size}
+.devices18 .mobile18:before{display:none}
+.os20{position:absolute;inset:1.75% 3.8% auto;z-index:2;height:5.2%;display:flex;align-items:center;justify-content:space-between;font:600 3.5cqw Arial;color:white;padding:0 10%;pointer-events:none}
+.os20.light{color:#14141c}
+.os20 b{font-size:2.55cqw}
+.os20 i{position:absolute;left:36%;width:28%;height:62%;border-radius:8cqw;background:radial-gradient(circle at 87% 48%,#2d3747 2%,#141420 6%,#0a0a0d 7%)}
+.mobile18 .screen18{background:#24232b;position:relative;display:block;overflow:hidden}
+.mobile18:has(.light) .screen18{background:white}
+.mobile18 .screen18 img{position:absolute;left:0;top:5.3%;width:100%;height:94.7%;object-fit:fill}
+.mobile18 .screen18 img.inter20{object-view-box:inset(50.34% 0 37.46% 0);object-fit:fill;top:5.3%;height:94.7%}
+.mobile18:has(img.inter20) .screen18{background:#575bb5}.mobile18:has(img.inter20) .os20{color:white}
+
+
+
+
+
+.md19 .piece19.p6{width:96%;left:2%;bottom:auto;transform:rotate(-9deg)}
+.md19 .piece19.p6 img{clip-path:polygon(4.3% 26%,42% 25.8%,48% 26.4%,55% 26.1%,94.6% 26%,94.45% 77%,53% 77.3%,48% 78%,4.3% 77.4%)}
+.travel18+.travel18 .tile17:first-child{z-index:2;pointer-events:none}
+.travel18+.travel18 .tile17:first-child img{pointer-events:auto;transform:translate(5%,1%) scale(1.31)}
+.travel18+.travel18 .tile17:last-child img{transform:translate(-9%,3%) scale(1.16)}
+.books19 .pane19:first-child img{transform:translate(-2%,-3%) scale(1.74)}
+.books19 .pane19:not(:first-child) img{transform:translateY(-1%) scale(1.55)}
+.books19 .pane19:nth-child(3) img{transform:translateY(-1%) scale(1.46)}
+.ufd19 .ufirst img{transform:translateX(1.45%) scale(1.30)}
+.cal18 .tile17.m0{left:10%!important;width:121%!important;top:48%!important;z-index:3;pointer-events:none}
+.cal18 .m0 img{pointer-events:auto;clip-path:polygon(25% 19%,71% 28%,79% 78%,67% 81%,20% 65%)}
+.cal18 .leaf21{position:absolute;width:40%;height:auto;aspect-ratio:1.885;left:4%;top:70%;border-radius:1px;box-shadow:0 3px 0 #ccc,0 6px 0 #383447,0 15px 26px #20142652;transform:rotate(-13deg);overflow:visible}
+.leaf21:after{content:"";position:absolute;top:-2%;height:5%;left:3%;right:3%;background:repeating-linear-gradient(90deg,#18171d 0 2px,#bbb 3px,#222 5px,transparent 6px 18px);filter:drop-shadow(1px 3px 1px #0009)}
+.cal18 .l11{left:3%;top:74%;transform:rotate(-4deg)}
+.cal18 .l10{left:4%;top:78%;transform:rotate(6deg)}
+.devices18 .phone19{aspect-ratio:.496;width:441px;right:36px}
+.devices18 .phone19 .screen18 img{object-fit:fill;object-position:center}
+.tops19 .tile17:nth-child(3) img{object-position:center}
+
+
+
+.md19 .piece19.p1{width:120%;transform:rotate(-7deg)}
+.md19 .piece19.p0{width:135%}
+.md19 .piece19.p6{width:148%;left:-24%;transform:rotate(-11deg)}
+.md19 .piece19.p8,.md19 .piece19.p9{filter:drop-shadow(3px 14px 14px #211d2424) drop-shadow(0 3px 4px #211d241a)}
+.baku22{filter:brightness(1.09) contrast(.9)}
+.travel18+.travel18 .tile17:first-child img{transform:translate(8%,0) scale(1.35)}
+.travel18+.travel18 .tile17:last-child img{transform:translate(-1%,9%) scale(1.16)}
+.books19 .pane19:first-child img{transform:translate(-2%,-3%) scale(1.34)}
+.devices18 .it22{aspect-ratio:.496;width:350px!important;top:185px!important}
+.cal18{height:2160px}
+.cal18 .tile17:first-child{width:74%!important;height:32%!important;left:-6%!important;top:-2%!important;z-index:5;pointer-events:none}
+.cal18 .tile17:first-child img{pointer-events:auto}
+.cal18 .tile17:nth-child(2){width:82%!important;height:42%!important;top:59%!important;left:19%!important}
+.cal18 .tile17.m0{width:108%!important;left:-22%!important;top:20%!important;height:59%!important}
+.cal18 .leaf21{width:44%;left:49%;top:19%}
+.cal18 .l11{left:50%;top:24%}
+.cal18 .l10{left:51%;top:29%}
+.set22{width:1680px;margin:0 auto;grid-template-columns:1fr 1fr;gap:24px}
+.set22 .g22{height:auto;aspect-ratio:1.5;border-radius:22px;display:block}
+.set22 .g22:first-child{grid-column:span 2;width:1224px;justify-self:center}
+.g22 img,.gameZoom{filter:url(#glassgame)}
+.gameZoom{background:#e2ecdc;border-radius:15px}
+
+
+
+.travel18+.travel18 .tile17:first-child img{transform:translate(8%,-4%) scale(1.35)}
+.travel18+.travel18 .tile17:last-child img{transform:translate(-1%,4%) scale(1.16)}
+.sht .calendar12{background-size:100% 100%,cover;background-repeat:no-repeat;background-position:center}
+.sht.dark-w .calendar12:before{background-size:cover;background-repeat:no-repeat}
+.cal18 .tile17:first-child{width:77%!important;height:33.5%!important;top:-.8%!important;left:-7.1%!important;overflow:visible;filter:drop-shadow(3px 14px 14px #100b2128)}
+.cal18 .tile17.m0{top:17.9%!important;clip-path:none;mask-image:none}
+.cal18 .m0 img{clip-path:none;mask-image:linear-gradient(to right,transparent 11%,black 22% 74%,transparent 89%),linear-gradient(transparent 13%,black 21% 76%,transparent 86%);mask-composite:intersect}
+.cal18 .tile17:nth-child(2) img{mask-image:linear-gradient(transparent,black 9% 91%,transparent 100%),linear-gradient(90deg,transparent,black 6% 92%,transparent);mask-composite:intersect}
+.set22 .g22:first-child{height:789px;aspect-ratio:auto}
+.set22 .g22:first-child img{object-fit:cover;object-position:center top}
+.gameZoom{background:#e8e4df}
+
+.travel18:has(+.travel18) .tile17:first-child img{translate:21px -15px}
+.travel18:has(+.travel18) .tile17:last-child img{translate:21px 0}
+.books19 .pane19:nth-child(3) img{transform:translateY(-2%) scale(1.58)}
+.cal18 .leaf21{width:38.5%;left:55%;top:17%}
+.cal18 .l11{left:56%;top:22%}
+.cal18 .l10{left:57%;top:27%}
+.cal18 .tile17.m0{top:22.2%!important;left:-16.3%!important;width:102%!important;height:55.72%!important}
+.line17.longs18{width:1760px!important;grid-template-columns:500.65fr 192.05fr 214.51fr 264.25fr 239.61fr!important}
+.devices18 .unit18.mobile18{aspect-ratio:0.495!important;height:auto!important;box-sizing:border-box;border-radius:16% / 7.92%;padding:4px;box-shadow:inset 2px 0 2px #fff9,-2px 1px 1px #99999e,-4px 2px 1px #33343e,0 16px 27px #100d2436;container-type:inline-size}
+.devices18 .mobile18 .screen18{border-width:2.22cqw;border-radius:14.8% / 7.23%}
+.devices18 .mobile18:after{height:1cqw}
+.devices18 .mobile18:not(.phone19):not(.it22){top:190px!important}
+.tops19 .tile17:nth-child(3) img{filter:contrast(.92) saturate(.92)}
+</style><style>.tops19 .tile17:nth-child(3) img{filter:none}.cal18 .tile17.m0{top:20.55%!important}</style><style>
+.contents ol{top:352px;bottom:auto}
+.thanks .ct{grid-template-columns:repeat(4,1fr);text-align:center;gap:0}
+.line17.md19.brand27{grid-template-columns:repeat(3,1fr);grid-template-rows:400px}
+.md19.brand27 .pane19:first-child{grid-row:auto}
+.md19.brand27 .piece19{width:107%;transform:none}
+.md19.brand27 .p1{width:104%;transform:rotate(-5deg)}
+.ufd19 .ufirst img{transform:translateX(1.45%) scale(1.295)}
+</style><style>
+.books28 .tile17,.kp28 .pane19:nth-child(-n+3) button,.fold28 button,.cal28 button{width:93%;height:90%;position:absolute;overflow:visible}
+.books28 img,.kp28 .pane19:nth-child(-n+3) img,.fold28 img,.cal28 img{object-fit:contain;filter:drop-shadow(3px 14px 11px #24192932) drop-shadow(0 3px 2px #1a121525)}
+.books28 .pane19:first-child img{transform:rotate(-12deg) scale(.96)}
+.books28 .pane19:last-child img{transform:rotate(-8deg) scale(.97)}
+.kp28 .pane19:first-child img{transform:rotate(-8deg) scale(.96)}
+.fold28 .pane19:not(:first-child) button{height:82%;width:86%}
+.fold28 .pane19:first-child img{transform:rotate(-9deg) scale(.96)}
+.line17.cal28{width:1700px;margin:10px auto;grid-template-columns:1.13fr 1fr;grid-template-rows:610px;gap:20px}
+.never28{mask-image:linear-gradient(transparent,black 4% 94%,transparent),linear-gradient(90deg,transparent,black 5% 94%,transparent);mask-composite:intersect}
+.line17.glass18.months28{width:1700px;margin:20px auto 110px;grid-template-columns:repeat(4,1fr) 1.41fr;grid-template-rows:repeat(3,197px);gap:14px;padding:24px}
+.months28 button:last-child{grid-area:1/5/4/6}
+.months28 img{object-fit:contain}
+.game22 .meta .v{font-weight:400}
+.line17.longs18{grid-template-columns:620fr 192.05fr 214.51fr 264.25fr 239.61fr!important}
+.bureau28 .devices18 .mobile18 .screen18{background:linear-gradient(100deg,#191d27,#2b3040);padding:0}
+.bureau28 .devices18 .mobile18 .screen18 img{object-fit:contain;object-position:center top;top:6.7%;height:93.3%;mask-image:linear-gradient(transparent,#000 1.5%,#000 97%,transparent)}
+.bureau28 .os20{top:1.5%}
+.line17.glass18.covers28,.line17.glass18.pair28{width:1730px;margin:22px auto;padding:18px;gap:18px;grid-template-columns:repeat(3,1fr);grid-template-rows:552px}
+.line17.glass18.pair28{grid-template-columns:repeat(2,1fr);grid-template-rows:557px}
+.tshirt13 .pair28:last-child{margin-bottom:110px}
+.covers28 img,.pair28 img{object-fit:contain}
+.pair28:has(.tile17:first-child) {grid-template-columns:1fr 1fr}
+.covers28+.pair28.line17{grid-template-columns:1fr 1.13fr;grid-template-rows:590px}
+.covers28+.pair28 img{object-fit:cover}
+.bureau28 .devices18 .mobile18 .screen18 img{object-fit:fill}
+
+.tee-rot.model28{animation:none!important;transform:none!important}
+.model28 img{visibility:hidden}
+.model28 canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+.tee:has(.model28) .tee-sh{animation:none;width:62%;opacity:.55}
+</style><style>
+.line17.glass18.months28{grid-template-rows:repeat(3,152px);gap:13px;grid-template-columns:repeat(4,1fr) 1.37fr}
+.months28 button:not(:last-child){border-radius:1px}
+.u29 .proj-top{align-items:center;gap:76px;margin-bottom:72px}
+.u29 .proj-top .r{padding-top:46px}
+.u29 .proj-top .tx{gap:36px;grid-template-columns: .88fr 1.12fr}
+.u29 .proj-top h2{font-size:76px!important}
+.fold28 .pane19:first-child img{transform:none}
+.fold28 .pane19:first-child button{width:93%;height:94%}
+.fold28 .pane19:nth-child(2) button{width:90%;height:84%}
+.line17.fold28 .pane19:nth-child(2) img{transform:none}
+.bureau28 .os20 b{display:flex;align-items:center}
+
+.books28 .pane19:is(:nth-child(3),:nth-child(5)) button{width:100%;height:100%;inset:0}
+.books28 .pane19:is(:nth-child(3),:nth-child(5)) img{transform:none;object-fit:cover}
+.bureau28 .devices18 .mobile18 .screen18{background:linear-gradient(90deg,#1d202a,#282c39 53%,#282c39)}
+.bureau28 .devices18 .mobile18 .screen18 img{mask-image:linear-gradient(transparent,black 2.4%,black 98%,transparent);top:6.1%;height:94%}
+.bureau28 .devices18 .os20{top:1.6%;left:10%;right:10%;height:5.2%;font:600 3.35cqw Arial}
+.bureau28 .devices18 .os20 i{width:32%;left:34%;height:77%}
+.bureau28 .devices18 .os20 b{font-size:0;width:17%;height:40%;background:linear-gradient(90deg,white 0 34%,transparent 34% 44%,white 44% 60%,transparent 60% 70%,white 70%);clip-path:polygon(0 60%,8% 60%,8% 40%,16% 40%,16% 20%,24% 20%,24% 0,100% 0,100% 100%,0 100%)}
+.bureau28 .devices18 .os20 b{background:none;clip-path:none;width:18%;height:auto}
+.bureau28 .os20 svg{width:100%;height:auto;fill:white}
+</style><style>.books19 .pane19:first-child img{clip-path:none!important}</style><style>
+.about .ct{justify-content:flex-start;gap:110px;text-align:left;bottom:62px}
+.about .ct .k{display:block;color:#7349ef;font-size:16px;margin-bottom:6px}
+.about .ct a{font-size:25px;line-height:1.16}
+.thanks .ct{grid-template-columns:repeat(3,1fr)}
+#tees{height:1046px}
+#tees .spin-word{top:102px;letter-spacing:0;font-size:316px;-webkit-text-stroke:2px rgba(17,17,18,.13)}
+</style><style>.about .ct a{font-size:30px}.about .ct .k{font-size:20px}.about .ct{gap:118px}
+.cf33 .hero33{display:grid;grid-template-columns:920px 1000px;height:865px;margin:0 -80px;overflow:hidden;border-block:1px solid #fff4}
+.field33{position:relative;padding:50px 80px}
+.small33{display:flex;align-items:center;justify-content:space-between;font-size:19px;font-weight:700;letter-spacing:3px;text-transform:uppercase;border-bottom:1px solid #fff6;padding-bottom:24px}
+.small33 span{color:#fac024;font-size:40px}
+.hero33 .sign33{position:absolute;width:795px;height:281px;top:244px;left:62px;transform:rotate(-8deg);mix-blend-mode:screen;filter:url(#inverse33)}
+.sign33 img{object-fit:contain}
+.hero33 .person33{border-radius:0;filter:grayscale(1);clip-path:polygon(10% 0,100% 0,100% 100%,0 100%)}
+.person33 img{object-position:58% 50%}
+.slogan33{position:absolute;bottom:66px;color:#fac024;font:400 56px/1.05 Dela;text-transform:uppercase;letter-spacing:-1px}
+.stroke33{position:absolute;width:348px;left:833px;bottom:20px;transform:rotate(-12deg);pointer-events:none}
+.pair33,.process33,.merch33,.venue33{display:grid;gap:20px}
+.pair33{margin-top:42px;grid-template-columns:1.056fr 1fr;grid-template-rows:630px}
+.pair33 button,.merch33 button,.venue33>div,.glass33{border-radius:20px;overflow:hidden}
+.palette33{display:flex;overflow:hidden;border:1px solid #fff5;border-radius:16px;margin-top:20px}
+.palette33 div{flex:1;padding:34px;font:700 22px monospace;letter-spacing:2px}
+.process33{grid-template-columns:372px 814px 534px;align-items:stretch}
+.glass33{background:linear-gradient(125deg,#ffffff35,#ffffff0d);border:1.5px solid #fff6;box-shadow:inset 0 1px 3px #fff3;padding:16px;height:467px}
+.glass33 button{border-radius:9px}
+.glass33:nth-child(2) img{object-fit:fill;height:102%;object-position:center top}
+.glass33:nth-child(3) img{object-fit:fill;width:107.3%;height:105.2%;margin-left:-3.65%;transform:translateY(-.94%)}
+.venue33{grid-template-columns:1.45fr 1fr;height:790px}
+.venue33>div{position:relative;background:linear-gradient(135deg,#fffdfa,#e5dfd3)}
+.venue33>div+div{background:linear-gradient(145deg,#ffd866,#f6b816)}
+.venue33 button{position:absolute;filter:drop-shadow(3px 12px 10px #24140021)}
+.venue33 button:first-child{width:78%;height:66%;left:10%;top:1%}
+.venue33 button:nth-child(2){width:40%;height:55%;left:0;bottom:1%}
+.venue33 button:last-child{width:25%;height:77%;right:0;bottom:1%}
+.venue33>div+div button:first-child{width:55%;height:58%;left:3%;top:0}
+.venue33>div+div button:nth-child(2){width:74%;height:55%;left:0;bottom:0}
+.venue33>div+div button:last-child{width:44%;height:52%;right:0;top:0}
+.merch33{grid-template-columns:1fr 1fr 1fr;grid-template-rows:555px 433px}
+.merch33 button:first-child{grid-column:span 2}
+.merch33 button:first-child img{object-position:50% 35%}
+.merch33 button:nth-child(3){background:#fac024}
+.merch33 button:last-child{background:#f6f1e8}
+
+.venue33>div+div button:nth-child(2){left:19%;height:48%}
+.venue33>div+div button:first-child{height:52%}
+.venue33>div:first-child button:nth-child(2){left:2%;bottom:3%}
+.venue33>div:first-child button:last-child{right:1%;bottom:3%}
+.venue33>div:first-child button:first-child{left:10%;top:3%;height:68%}
+
+</style><style>
+.cf33 .board34{display:grid;box-sizing:border-box;width:1800px;margin:0 -20px;padding:20px;gap:16px;grid-template-columns:384px 370px 478px 478px;grid-template-rows:338px 137px 153px 322px;background:linear-gradient(125deg,#ffffff45,#ffffff20 55%,#ffffff38);border:1px solid #ffffff85;border-radius:33px;box-shadow:inset 0 1px 5px #fff2,0 22px 48px #0002}
+.board34>*{border-radius:15px;overflow:hidden}
+.board34 .tile17{display:block;position:relative;width:100%;height:100%;border-radius:15px}
+.board34 .box34{grid-area:1/1}
+.colors34{grid-area:1/2;display:flex}
+.colors34 span{flex:1}
+.board34 .shirt34{grid-area:1/3}
+.board34 .poster34{grid-area:1/4/3/5}
+.board34 .type34{grid-area:2/1/4/2}
+.board34 .logo34{grid-area:2/2/4/4;background:white;padding:36px 50px}
+.board34 .logo34 img{object-fit:contain}
+.board34 .bag34{grid-area:3/4/5/5}
+.board34 .wear34{grid-area:4/1/5/3}
+.board34 .wear34 img{object-position:center 45%}
+.board34 .phone34{grid-area:4/3}
+</style><style>
+.cover .hd{top:97px}.cover .yr{top:99px}
+.board34 .poster34 img{transform:scale(1.39);transform-origin:45% 59%}
+.board34 .box34 img{transform:scale(1.18);transform-origin:50% 34%}
+.board34 .phone34{background:linear-gradient(145deg,#faf9f6,#bcbaba)}
+.board34 .phone34 img{object-position:center 45%;transform:scale(1.09)}
+.board34 .bag34 img{transform:scale(1.15)}
+</style><style>
+.cf33 .board34{zoom:.833333;margin:0 auto;grid-template-columns:416px 338px 478px 478px}
+.cf33 .colors34{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.cf33 .card36{grid-area:4/3;background:linear-gradient(145deg,#ffdf94,#fac024 62%,#dc9e15);border-radius:15px;overflow:hidden}
+.cf33 .card36 .phone34{background:transparent;overflow:visible;filter:drop-shadow(2px 6px 3px #381a0033) drop-shadow(4px 14px 11px #3c23004d)}
+.cf33 .phone34 img{object-fit:fill;width:115%;height:auto;position:absolute;left:-7.5%;top:-14%;transform:none;clip-path:polygon(21.15% 66.15%,27.1% 37.7%,28.55% 38.3%,29.4% 34.7%,30.7% 35.2%,31.8% 32.1%,33.1% 32.8%,34.6% 29.5%,35.55% 30%,37.4% 27.1%,38.2% 28%,40.1% 25.2%,41% 26%,43.1% 23.3%,44% 24.3%,46.1% 21.8%,47% 22.9%,49.1% 20.7%,50% 22%,52.3% 20%,53.1% 21.4%,55.5% 19.8%,56.2% 21.4%,58.7% 19.8%,59.3% 21.6%,61.3% 20%,62.2% 21.6%,63.5% 20.4%,64.3% 22.1%,66.8% 21%,79% 71%,57.6% 80.4%,57.3% 79.6%)}
+.cf33 .gl36{display:grid;gap:15px;width:1500px;margin:0 auto;box-sizing:border-box;padding:20px;border:1.5px solid #ffffff77;border-radius:26px;background:linear-gradient(130deg,#ffffff38,#ffffff16 66%,#ffffff26);box-shadow:inset 0 1px 5px #fff2}
+.cf33 .gl36 button{border-radius:11px}
+.cf33 .gl36 img{object-fit:contain}
+.guides36{grid-template-columns:repeat(6,1fr);grid-template-rows:495px 313px}
+.guides36 button{grid-column:span 2;background:#f0f0f0}
+.guides36 button:nth-child(-n+2){grid-column:span 3}
+.journal36{grid-template-columns:1fr 1fr;grid-template-rows:761px 518px}
+.journal36 button:first-child{grid-column:span 2}
+.journal36 button{background:#d2d1d4}
+.cf33 .journal36 img{object-fit:cover}
+.cf33 .news36{grid-template-columns:1fr 1fr;grid-template-rows:495px 495px;padding:38px;gap:20px}
+.news36 button:first-child{grid-row:span 2}
+.cf33 .line17.glass18{margin-top:24px;width:1500px!important}
+.cf33 .cap-line{width:1500px;margin-left:auto;margin-right:auto}
+.cf33 .process33{width:1760px;margin:0 auto;zoom:.8522727}
+</style><style>
+.cf33 .journal36{grid-template-rows:600px 436px}
+.cf33 .journal36 button,.cf33 .news36 button{background:#f0f0f0}
+.cf33 .journal36 img,.cf33 .news36 img{object-fit:contain}
+.cf33 .news36{grid-template-rows:610px 785px;gap:15px;padding:20px}
+.cf33 .news36 button:first-child{grid-row:auto}
+.cf33 .news36 button:last-child{grid-column:span 2}
+</style><style>
+.cf33 .news36{grid-template-rows:525px 640px}
+.cf33 .news36 button.tile17{display:grid;place-items:center;grid-template:100% / 100%}
+.cf33 .news36 button.tile17 img{width:93%;height:93%;object-fit:contain}
+.proj-top .tx p{ font-size:18px!important;line-height:1.55!important;font-weight:400!important;letter-spacing:normal!important}
+.proj-top .tx .k{font-size:12px!important;font-weight:600!important;letter-spacing:.16em!important;line-height:1.3!important;text-transform:uppercase}
+.logos .ttl img.stk{filter:url(#lav39)!important}
+</style><style>
+.about .nm,.about .intro,.about .cols,.about .ct{left:80px;right:750px}
+.about .nm{top:130px;line-height:1.01}
+.about .intro{top:391px;font-size:32px;line-height:1.32;text-wrap:pretty}
+.about .cols{top:584px}
+.about .cols h4{line-height:30px;text-rendering:geometricPrecision;font-synthesis:none}
+.about h4 .yeru{display:inline-block;clip-path:inset(8px 0 0 0)} .about .ct{bottom:134px}
+.about .ph{left:auto;right:80px;width:610px;height:870px;filter:grayscale(1) brightness(1.165) contrast(.925);background-position:92% 38%;background-size:118% auto}
+.about .ph::after{display:none}
+.about .tape{left:1450px}
+</style></head><body class="lenta"><div id="page"><svg width="0" height="0" style="position:absolute"><defs><filter id="grain" x="-3%" y="-4%" width="106%" height="108%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".47" numOctaves="3" seed="7" result="edge"/>
+<feDisplacementMap in="SourceGraphic" in2="edge" scale="3.3" xChannelSelector="R" yChannelSelector="G" result="ink"/>
+<feGaussianBlur in="ink" stdDeviation=".52" result="soft"/>
+<feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="3" seed="3" result="texture"/>
+<feColorMatrix in="texture" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -.22 0 0 0 1.067" result="paper"/>
+<feComposite in="soft" in2="paper" operator="in"/></filter><filter id="lav39" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 -.44 .44 0 0 0 .45 .55 0 0 0 .04 .96 0 0 0 0 0 1 0"/></filter></defs></svg><section class="slide blk cover"><div class="hd"><div>Ардуванова Ангелина</div><div class="c"></div><div class="r pg">01</div></div><div class="dela grain big1">Порт</div><img class="stk" src="./a023.png" style="left:1080px;top:555px;height:395px;width:805px;transform:rotate(-3.5deg)" alt="фолио"><div class="dela grain yr">2026</div><div class="who">графический дизайнер <i>/</i> Лина</div><div class="stars">✶✶✶</div></section>
+<div class="tick-w cov" style="z-index:5"><div class="tick" style="--rot:-1.4deg"><div class="run dela"><span>графический дизайнер</span><b>✦</b><span>Лина</span><b>✦</b><span>портфолио 2026</span><b>✦</b><span>Уфа</span><b>✦</b><span>графический дизайнер</span><b>✦</b><span>Лина</span><b>✦</b><span>портфолио 2026</span><b>✦</b><span>Уфа</span><b>✦</b><span>графический дизайнер</span><b>✦</b><span>Лина</span><b>✦</b><span>портфолио 2026</span><b>✦</b><span>Уфа</span><b>✦</b><span>графический дизайнер</span><b>✦</b><span>Лина</span><b>✦</b><span>портфолио 2026</span><b>✦</b><span>Уфа</span><b>✦</b><span>графический дизайнер</span><b>✦</b><span>Лина</span><b>✦</b><span>портфолио 2026</span><b>✦</b><span>Уфа</span><b>✦</b><span>графический дизайнер</span><b>✦</b><span>Лина</span><b>✦</b><span>портфолио 2026</span><b>✦</b><span>Уфа</span><b>✦</b><span>графический дизайнер</span><b>✦</b><span>Лина</span><b>✦</b><span>портфолио 2026</span><b>✦</b><span>Уфа</span><b>✦</b><span>графический дизайнер</span><b>✦</b><span>Лина</span><b>✦</b><span>портфолио 2026</span><b>✦</b><span>Уфа</span><b>✦</b><span>графический дизайнер</span><b>✦</b><span>Лина</span><b>✦</b><span>портфолио 2026</span><b>✦</b><span>Уфа</span><b>✦</b><span>графический дизайнер</span><b>✦</b><span>Лина</span><b>✦</b><span>портфолио 2026</span><b>✦</b><span>Уфа</span><b>✦</b><span>графический дизайнер</span><b>✦</b><span>Лина</span><b>✦</b><span>портфолио 2026</span><b>✦</b><span>Уфа</span><b>✦</b><span>графический дизайнер</span><b>✦</b><span>Лина</span><b>✦</b><span>портфолио 2026</span><b>✦</b><span>Уфа</span><b>✦</b><span>графический дизайнер</span><b>✦</b><span>Лина</span><b>✦</b><span>портфолио 2026</span><b>✦</b><span>Уфа</span><b>✦</b><span>графический дизайнер</span><b>✦</b><span>Лина</span><b>✦</b><span>портфолио 2026</span><b>✦</b><span>Уфа</span><b>✦</b><span>графический дизайнер</span><b>✦</b><span>Лина</span><b>✦</b><span>портфолио 2026</span><b>✦</b><span>Уфа</span><b>✦</b><span>графический дизайнер</span><b>✦</b><span>Лина</span><b>✦</b><span>портфолио 2026</span><b>✦</b><span>Уфа</span><b>✦</b></div></div></div>
+<section class="slide blk about"><div class="hd"><div>Ардуванова Ангелина — графический дизайнер</div><div class="c"></div><div class="r pg">02</div></div><div class="ph" style="background-image:url(./a024.png)"></div><div class="tape"></div><div class="dela grain nm">Ардуванова<br>Ангелина</div><img class="stk" src="./a016.png" style="left:828px;top:236px;height:124px;transform:rotate(-3.5deg)"><div class="intro">Я Лина, графический и веб-дизайнер из Уфы.<br>Люблю леттеринг и уличную графику. Создаю фирменные стили,<br>рисую принты, верстаю книги и проектирую сайты.</div>
+<div class="cols"><div><h4>Оп<span class="yeru">ы</span>т</h4>
+<p class="job"><span>с 09.2026</span><b>Фриланс</b></p>
+<p class="job"><span>02–09.2026</span>Айтимод · веб-дизайнер</p>
+<p class="job"><span>2024–2025</span>MebelRoom · графический дизайнер</p></div>
+<div><h4>Образование</h4><p><b>УГКТиД</b> · графический дизайн,<br>диплом с отличием</p><p><b>УУНиТ</b> · изучаю издательское дело</p></div></div><div class="ct"><a href="https://t.me/Lins66"><span class="k">Tg</span>@Lins66</a><a href="https://vk.ru/its_silly"><span class="k">ВК</span>@its_silly</a></div></section>
+<section class="slide blk contents"><div class="hd"><div>Ангелина Ардуванова — графический дизайнер</div><div class="c"></div><div class="r pg">03</div></div><div class="dela grain t">Содер<br>жание</div><div class="stars">✶✶✶</div><ol><li class="navrow"><span class="n">01</span><span class="s">Брендинг</span><span class="d">айдентика, брендбуки, логотипы</span><span class="p">04</span><a href="#part1" aria-label="Брендинг"></a></li><li class="navrow"><span class="n">02</span><span class="s">Полиграфия</span><span class="d">книги, календари, реклама</span><span class="p">15</span><a href="#part2" aria-label="Полиграфия"></a></li><li class="navrow"><span class="n">03</span><span class="s">Упаковка</span><span class="d">упаковка, 3D, развёртки</span><span class="p">20</span><a href="#part3" aria-label="Упаковка"></a></li><li class="navrow"><span class="n">04</span><span class="s">Веб-дизайн</span><span class="d">сайты, редизайн</span><span class="p">25</span><a href="#part4" aria-label="Веб-дизайн"></a></li><li class="navrow"><span class="n">05</span><span class="s">Одежда</span><span class="d">футболки, леттеринг</span><span class="p">34</span><a href="#part5" aria-label="Одежда"></a></li></ol></section>
+<section style="clip-path:polygon(0.00% 8.4px,0.98% 16.9px,1.83% 13.9px,3.17% 1.5px,4.74% 1.0px,6.20% 1.8px,7.08% 11.0px,9.18% 3.2px,10.28% 16.3px,12.59% 15.0px,13.98% 25.4px,14.79% 22.3px,16.00% 3.8px,16.93% 8.0px,19.02% 4.7px,20.72% 16.6px,22.07% 14.2px,22.90% 1.5px,23.97% 17.7px,25.41% 8.2px,27.12% 11.8px,28.35% 20.7px,30.24% 6.3px,31.93% 13.7px,34.12% 19.0px,35.33% 25.5px,36.25% 10.9px,38.24% 4.0px,39.79% 1.0px,41.63% 19.9px,43.31% 22.8px,44.57% 18.1px,46.29% 15.1px,47.77% 21.8px,50.08% 12.3px,51.91% 1.6px,53.81% 16.8px,56.20% 21.4px,57.40% 10.0px,59.24% 0.6px,60.74% 4.4px,61.67% 1.5px,63.68% 3.4px,64.82% 10.2px,67.00% 2.1px,68.48% 14.3px,70.68% 21.3px,72.85% 7.2px,74.27% 9.3px,76.47% 24.9px,77.45% 4.6px,78.57% 6.1px,80.11% 15.3px,81.27% 0.1px,82.70% 9.6px,84.37% 24.8px,86.25% 13.4px,88.01% 17.6px,88.83% 23.4px,90.86% 22.7px,92.92% 10.2px,94.31% 2.7px,96.10% 1.6px,96.94% 5.4px,97.94% 8.8px,98.76% 0.0px,99.74% 2.6px,100% 0.7px,100.00% calc(100% - 22.7px),98.25% calc(100% - 3.9px),97.10% calc(100% - 9.0px),95.76% calc(100% - 3.2px),93.62% calc(100% - 25.8px),92.11% calc(100% - 12.6px),91.24% calc(100% - 2.7px),89.94% calc(100% - 6.9px),87.83% calc(100% - 4.2px),87.06% calc(100% - 24.7px),85.45% calc(100% - 3.8px),83.82% calc(100% - 0.7px),82.21% calc(100% - 25.4px),80.04% calc(100% - 18.1px),78.88% calc(100% - 9.5px),77.87% calc(100% - 20.1px),76.25% calc(100% - 20.3px),74.97% calc(100% - 5.8px),72.89% calc(100% - 25.6px),70.74% calc(100% - 21.0px),68.65% calc(100% - 19.2px),67.54% calc(100% - 13.5px),66.22% calc(100% - 0.8px),65.44% calc(100% - 7.3px),64.28% calc(100% - 18.0px),61.96% calc(100% - 11.6px),59.67% calc(100% - 25.7px),57.35% calc(100% - 9.5px),56.25% calc(100% - 5.9px),55.19% calc(100% - 5.3px),53.42% calc(100% - 23.4px),51.29% calc(100% - 12.5px),49.48% calc(100% - 20.8px),48.61% calc(100% - 17.2px),46.36% calc(100% - 20.3px),44.38% calc(100% - 12.4px),43.35% calc(100% - 20.5px),42.07% calc(100% - 20.8px),39.72% calc(100% - 10.3px),38.32% calc(100% - 24.6px),36.39% calc(100% - 4.4px),35.45% calc(100% - 3.9px),33.21% calc(100% - 21.0px),32.24% calc(100% - 21.5px),29.87% calc(100% - 17.1px),28.56% calc(100% - 14.3px),27.61% calc(100% - 0.4px),25.27% calc(100% - 16.9px),23.66% calc(100% - 24.3px),22.21% calc(100% - 22.7px),20.10% calc(100% - 5.5px),18.95% calc(100% - 7.6px),17.82% calc(100% - 15.2px),16.66% calc(100% - 10.9px),15.71% calc(100% - 23.7px),14.39% calc(100% - 11.9px),12.69% calc(100% - 23.5px),11.26% calc(100% - 23.9px),9.70% calc(100% - 13.8px),8.09% calc(100% - 0.5px),6.63% calc(100% - 4.8px),5.90% calc(100% - 20.8px),4.88% calc(100% - 12.3px),2.94% calc(100% - 14.5px),1.67% calc(100% - 13.5px),0.01% calc(100% - 20.4px),0% calc(100% - 14.6px));z-index:20" class="slide blk torn section dark" id="part1"><div class="hd"><div>Ангелина Ардуванова — графический дизайнер</div><div class="c"></div><div class="r pg">04</div></div><div class="num">01</div><div class="ttl"><span class="dela grain t">Бренд</span><img class="stk in" src="./a014.png" style="left:0px;top:0px;height:252px;width:352px;transform:rotate(-3deg)" alt="инг"></div><div class="ds"><div class="k">в разделе</div><div class="list"><span>Мебельный Дом Максимова</span><span>Кулинарный форум</span><span>Логотипы</span></div><div class="txt">Фирменные стили от знака до носителей: брендбуки, гайдлайны, коммерческие предложения, мерч и навигация.</div></div></section>
+<div class="tick-w " style="z-index:35"><div class="tick" style="--rot:-2.2deg"><div class="run dela"><span>Брендинг</span><b>✦</b><span>айдентика</span><b>✦</b><span>брендбуки</span><b>✦</b><span>логотипы</span><b>✦</b><span>Брендинг</span><b>✦</b><span>айдентика</span><b>✦</b><span>брендбуки</span><b>✦</b><span>логотипы</span><b>✦</b><span>Брендинг</span><b>✦</b><span>айдентика</span><b>✦</b><span>брендбуки</span><b>✦</b><span>логотипы</span><b>✦</b><span>Брендинг</span><b>✦</b><span>айдентика</span><b>✦</b><span>брендбуки</span><b>✦</b><span>логотипы</span><b>✦</b><span>Брендинг</span><b>✦</b><span>айдентика</span><b>✦</b><span>брендбуки</span><b>✦</b><span>логотипы</span><b>✦</b><span>Брендинг</span><b>✦</b><span>айдентика</span><b>✦</b><span>брендбуки</span><b>✦</b><span>логотипы</span><b>✦</b><span>Брендинг</span><b>✦</b><span>айдентика</span><b>✦</b><span>брендбуки</span><b>✦</b><span>логотипы</span><b>✦</b><span>Брендинг</span><b>✦</b><span>айдентика</span><b>✦</b><span>брендбуки</span><b>✦</b><span>логотипы</span><b>✦</b><span>Брендинг</span><b>✦</b><span>айдентика</span><b>✦</b><span>брендбуки</span><b>✦</b><span>логотипы</span><b>✦</b><span>Брендинг</span><b>✦</b><span>айдентика</span><b>✦</b><span>брендбуки</span><b>✦</b><span>логотипы</span><b>✦</b><span>Брендинг</span><b>✦</b><span>айдентика</span><b>✦</b><span>брендбуки</span><b>✦</b><span>логотипы</span><b>✦</b><span>Брендинг</span><b>✦</b><span>айдентика</span><b>✦</b><span>брендбуки</span><b>✦</b><span>логотипы</span><b>✦</b><span>Брендинг</span><b>✦</b><span>айдентика</span><b>✦</b><span>брендбуки</span><b>✦</b><span>логотипы</span><b>✦</b><span>Брендинг</span><b>✦</b><span>айдентика</span><b>✦</b><span>брендбуки</span><b>✦</b><span>логотипы</span><b>✦</b><span>Брендинг</span><b>✦</b><span>айдентика</span><b>✦</b><span>брендбуки</span><b>✦</b><span>логотипы</span><b>✦</b><span>Брендинг</span><b>✦</b><span>айдентика</span><b>✦</b><span>брендбуки</span><b>✦</b><span>логотипы</span><b>✦</b></div></div></div>
+<div class="sht" style="z-index:30;--bg:#E6DED1"><section class="proj sheet" style="clip-path:polygon(0.00% 7.8px,2.40% 20.5px,5.18% 5.6px,6.55% 4.4px,7.89% 22.0px,9.03% 15.9px,10.35% 8.8px,12.17% 25.1px,14.40% 0.4px,15.87% 4.4px,18.70% 24.3px,21.38% 24.8px,23.92% 28.5px,26.57% 7.7px,29.35% 14.6px,31.91% 16.9px,33.73% 10.9px,35.55% 9.4px,36.65% 24.6px,39.31% 29.6px,41.73% 16.6px,44.28% 4.0px,46.66% 13.3px,47.90% 6.1px,49.93% 7.6px,51.82% 18.2px,53.56% 3.9px,55.52% 7.1px,56.89% 5.8px,58.56% 2.2px,60.89% 28.6px,62.62% 21.6px,65.59% 1.3px,66.75% 24.2px,69.50% 19.2px,70.70% 12.4px,73.52% 26.6px,76.20% 6.1px,78.99% 11.2px,81.46% 4.1px,84.52% 18.1px,87.01% 6.4px,89.26% 17.4px,91.45% 10.8px,93.95% 10.2px,95.46% 4.9px,97.86% 3.4px,99.21% 2.1px,100% 16.7px,100% 100%,0% 100%)">
+<div class="proj-top"><div class="l"><div class="pn knot">01.1<svg class="oval" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M1.7,25.2 L0.5,23.0 L-0.6,20.9 L0.2,18.7 L0.6,16.5 L1.3,14.3 L3.2,12.3 L4.8,10.2 L7.1,8.3 L10.8,6.8 L14.1,5.2 L17.6,3.8 L21.4,2.4 L25.8,1.4 L30.7,0.8 L35.5,0.3 L40.3,-0.3 L45.5,-0.4 L50.6,-0.5 L55.7,0.1 L61.0,0.2 L66.0,1.0 L70.5,2.1 L75.1,3.1 L79.4,4.3 L83.6,5.5 L87.2,7.0 L90.8,8.5 L94.0,10.1 L96.6,11.8 L98.5,13.6 L99.3,15.5 L101.0,17.4 L101.4,19.3 L100.9,21.2 L101.0,23.1 L99.6,25.0 L98.2,26.9 L96.2,28.7 L93.0,30.3 L90.4,32.1 L87.1,33.7 L83.3,35.2 L79.0,36.4 L74.5,37.6 L69.7,38.5 L64.9,39.5 L59.8,40.2 L54.5,40.4 L49.2,40.9 L43.9,41.1 L38.8,40.7 L33.6,40.4 L28.8,39.6 L24.1,38.7 L19.7,37.7 L15.0,36.7 L11.6,35.0 L7.6,33.5 L5.4,31.5 L2.4,29.6 L0.6,27.5 L-1.2,25.3 L-2.0,23.1 L-2.7,20.8 L-2.9,18.5 L-1.6,16.2 L-0.4,14.0 L1.0,11.8 L2.9,9.7 L5.6,7.7"></path></svg></div><h2 style="font-size:90px;line-height:1.07">Мебельный<br>Дом<br>Максимова</h2><div class="tags">руководство по бренду · КП · визитки</div></div><div class="r"><div class="tx"><div class="p"><div class="k">Задача</div><p>Привести к единому стилю материалы студии мебели MebelRoom — от первого знакомства по визитке до коммерческого предложения.</p></div><div class="p"><div class="k">Решение</div><p>В руководстве собрала палитру и правила набора заголовков и текста. На их основе оформила визитки и коммерческое предложение с фотографиями интерьеров.</p></div></div><div class="metas"><div class="meta"><div class="k">Год</div><div class="v">2024–2025</div></div><div class="meta"><div class="k">Роль</div><div class="v">штатный дизайнер</div></div><div class="meta"><div class="k">Программы</div><div class="sw"><span title="Illustrator">Ai</span><span title="Photoshop">Ps</span></div></div></div></div></div><div class="cap-line"><span class="pn">01.1</span><span class="tt">Руководство по бренду</span><span class="sb"></span></div><div class="line17 md19 books28"><div class="pane19"><button type="button" class="view12 tile17"><img src="./a099.webp" alt="Увеличить изображение"></button></div><div class="pane19"><button type="button" class="view12 tile17"><img src="./a098.webp" alt="Увеличить изображение"></button></div><div class="pane19"><button type="button" class="view12 tile17"><img loading="lazy" decoding="async" src="./a129.webp" alt="Увеличить изображение"></button></div><div class="pane19"><button type="button" class="view12 tile17"><img loading="lazy" decoding="async" src="./a179.webp" alt="Увеличить изображение"></button></div><div class="pane19"><button type="button" class="view12 tile17"><img loading="lazy" decoding="async" src="./a117.webp" alt="Увеличить изображение"></button></div></div><div class="line17 glass18 mdpages19"><button type="button" class="view12 tile17 "><img loading="lazy" decoding="async" src="./a123.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 "><img loading="lazy" decoding="async" src="./a190.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 "><img loading="lazy" decoding="async" src="./a175.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 "><img loading="lazy" decoding="async" src="./a039.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 "><img loading="lazy" decoding="async" src="./a147.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 "><img loading="lazy" decoding="async" src="./a105.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 "><img loading="lazy" decoding="async" src="./a157.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 "><img loading="lazy" decoding="async" src="./a165.webp" alt="Увеличить изображение"></button></div><div class="cap-line"><span class="pn">01.1</span><span class="tt">КП и визитки</span><span class="sb">MebelRoom</span></div><div class="line17 md19 kp28"><div class="pane19"><button type="button" class="view12 tile17"><img loading="lazy" decoding="async" src="./a192.webp" alt="Увеличить изображение"></button></div><div class="pane19"><button type="button" class="view12 tile17"><img loading="lazy" decoding="async" src="./a186.webp" alt="Увеличить изображение"></button></div><div class="pane19"><button type="button" class="view12 tile17"><img loading="lazy" decoding="async" src="./a079.webp" alt="Увеличить изображение"></button></div><div class="pane19"><button type="button" class="view12 tile17 piece19 p8"><img loading="lazy" decoding="async" src="./a162.webp" alt="Увеличить изображение"></button></div><div class="pane19"><button type="button" class="view12 tile17 piece19 p9"><img loading="lazy" decoding="async" src="./a131.webp" alt="Увеличить изображение"></button></div></div><div class="line17 glass18 mdpages19"><button type="button" class="view12 tile17 "><img loading="lazy" decoding="async" src="./a126.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 "><img loading="lazy" decoding="async" src="./a136.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 "><img loading="lazy" decoding="async" src="./a120.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 "><img loading="lazy" decoding="async" src="./a174.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 "><img loading="lazy" decoding="async" src="./a119.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 "><img loading="lazy" decoding="async" src="./a195.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 "><img loading="lazy" decoding="async" src="./a146.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 "><img loading="lazy" decoding="async" src="./a038.webp" alt="Увеличить изображение"></button></div>
+</section></div>
+<div class="sht dark-w" style="z-index:40;--bg:#1E1D21;--ac:#F5C21B"><section class="proj sheet cf33" style="clip-path:polygon(0.00% 22.4px,1.30% 6.2px,3.51% 1.7px,6.12% 22.9px,7.05% 20.5px,9.03% 19.1px,12.05% 29.6px,13.82% 25.3px,16.46% 29.2px,17.36% 28.1px,18.70% 3.9px,20.90% 25.2px,23.93% 10.9px,26.66% 0.9px,29.71% 8.8px,31.79% 3.7px,32.73% 0.2px,34.93% 16.8px,37.64% 25.5px,39.44% 25.4px,40.73% 26.4px,42.14% 28.2px,43.86% 12.8px,45.88% 1.8px,46.88% 16.3px,49.35% 1.3px,51.12% 11.1px,53.74% 29.7px,54.78% 16.3px,55.85% 23.5px,58.85% 21.2px,61.01% 1.2px,62.07% 7.2px,63.09% 4.0px,66.12% 10.4px,69.03% 22.8px,71.64% 27.4px,74.07% 10.4px,75.98% 11.7px,76.89% 1.3px,79.02% 15.7px,82.09% 18.6px,84.80% 14.3px,86.96% 24.5px,87.87% 0.6px,89.69% 8.8px,91.51% 1.9px,92.73% 3.0px,94.96% 1.0px,95.84% 20.4px,97.64% 0.7px,100% 14.7px,100% 100%,0% 100%)">
+<div class="proj-top rev"><div class="l"><div class="pn knot" style="margin-bottom:60px">01.2<svg class="oval" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M-0.2,22.0 L-0.4,19.8 L-0.3,17.6 L0.9,15.4 L2.2,13.3 L4.3,11.4 L6.5,9.4 L8.6,7.5 L12.1,5.9 L15.2,4.3 L19.2,3.0 L23.9,2.2 L28.4,1.3 L32.8,0.3 L37.8,-0.0 L42.9,-0.2 L48.0,-0.2 L53.1,-0.1 L58.3,0.0 L63.2,0.9 L68.3,1.4 L72.8,2.6 L77.2,3.7 L82.0,4.6 L85.5,6.2 L89.4,7.6 L92.4,9.2 L95.5,10.9 L97.4,12.7 L99.1,14.5 L99.9,16.4 L101.2,18.3 L101.2,20.2 L101.5,22.2 L100.3,24.0 L99.2,26.0 L96.7,27.7 L95.1,29.6 L91.8,31.2 L88.4,32.7 L85.4,34.5 L80.9,35.6 L76.9,37.0 L72.4,38.2 L67.5,39.1 L62.4,39.8 L57.3,40.5 L51.9,40.6 L46.7,40.9 L41.3,41.0 L36.4,40.3 L31.2,40.1 L26.2,39.4 L21.8,38.3 L17.5,37.1 L13.4,35.8 L9.6,34.3 L6.2,32.6 L3.5,30.7 L1.5,28.6 L-0.2,26.4 L-1.4,24.2 L-2.6,22.0 L-2.9,19.7 L-2.3,17.4 L-1.2,15.1 L-0.2,12.9 L1.8,10.8 L4.5,8.8 L7.3,6.9 L9.9,4.9"></path></svg></div><h2 style="font-size:84px">Кулинарн<span class="forum-y">ы</span><span class="forum-i">й</span><br>форум</h2><div class="tags">айдентика · гайдлайн · мерч · навигация</div></div><div class="r"><div class="tx"><div class="p"><div class="k">Задача</div><p>Передать атмосферу уличной кухни и сделать форум узнаваемым издалека по шатру и вблизи по бейджу.</p></div><div class="p"><div class="k">Решение</div><p>В рукописной «Ф» соединила ложку и лопатку для жарки. Мягкие линии добавляют тепла, строгий шрифт слова «Кулинарный» — серьёзности. Фактуры напоминают еду, а штрихи — мазки соуса на тарелке.</p></div></div><div class="metas"><div class="meta"><div class="k">Объём</div><div class="v">гайдлайн 20 полос, журнал, газета, 15+ носителей</div></div><div class="meta"><div class="k">Программы</div><div class="sw"><span title="Illustrator">Ai</span><span title="Photoshop">Ps</span><span title="InDesign">Id</span></div></div></div></div></div><div class="board34"><button type="button" class="view12 tile17 box34"><img loading="lazy" decoding="async" src="./a161.webp" alt="Указатели"></button><div class="colors34" aria-label="Фирменная палитра"><span style="background:#FAC024" title="#FAC024"></span><span style="background:#28272A" title="#28272A"></span><span style="background:#919193" title="#919193"></span><span style="background:#FFFEFE" title="#FFFEFE"></span></div><button type="button" class="view12 tile17 shirt34"><img loading="lazy" decoding="async" src="./a122.webp" alt="Футболка форума"></button><button type="button" class="view12 tile17 poster34"><img loading="lazy" decoding="async" src="./a052.webp" alt="Афиша «Вам к нам»"></button><button type="button" class="view12 tile17 type34"><img loading="lazy" decoding="async" src="./a043.webp" alt="Гарнитуры AKONY и Xolonium"></button><button type="button" class="view12 tile17 logo34"><img loading="lazy" decoding="async" src="./a103.webp" alt="Кулинарный форум"></button><button type="button" class="view12 tile17 bag34"><img loading="lazy" decoding="async" src="./a199.webp" alt="Шопер"></button><button type="button" class="view12 tile17 wear34"><img loading="lazy" decoding="async" src="./a071.webp" alt="Форма команды"></button><div class="card36"><button type="button" class="view12 tile17 phone34"><img loading="lazy" decoding="async" src="./a141.webp" alt="Визитки форума"></button></div></div><div class="cap-line"><span class="pn">01.2</span><span class="tt">От эскиза к знаку</span><span class="sb">мудборд и поиск формы</span></div><div class="process33"><div class="glass33"><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a108.webp" alt="Увеличить изображение"></button></div><div class="glass33"><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a134.webp" alt="Увеличить изображение"></button></div><div class="glass33"><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a104.webp" alt="Увеличить изображение"></button></div></div><div class="cap-line"><span class="pn">01.2</span><span class="tt">Гайдлайн</span><span class="sb">20 полос</span></div><div class="gl36 guides36"><button type="button" class="view12 tile17"><img loading="lazy" decoding="async" src="./a171.webp" alt="Обложка гайдлайна"></button><button type="button" class="view12 tile17"><img loading="lazy" decoding="async" src="./a102.webp" alt="Перелистывание"></button><button type="button" class="view12 tile17"><img loading="lazy" decoding="async" src="./a044.webp" alt="Палитра и паттерн"></button><button type="button" class="view12 tile17"><img loading="lazy" decoding="async" src="./a196.webp" alt="Айдентика"></button><button type="button" class="view12 tile17"><img loading="lazy" decoding="async" src="./a135.webp" alt="Внешний разворот"></button></div><div class="line17 glass18 " style="grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:202px;width:1500px"><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a173.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a187.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a037.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a050.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a170.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a110.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a184.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a180.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a084.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a080.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a049.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a182.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a107.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a169.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a130.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a073.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a096.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a128.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a150.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a081.webp" alt="Увеличить изображение"></button></div>
+<div class="cap-line"><span class="pn">01.2</span><span class="tt">Журнал «Перекрёсток вкусов»</span><span class="sb">12 полос</span></div><div class="gl36 journal36"><button type="button" class="view12 tile17"><img loading="lazy" decoding="async" src="./a116.webp" alt="Журнал — обложка и полосы 6–7"></button><button type="button" class="view12 tile17"><img loading="lazy" decoding="async" src="./a181.webp" alt="Журнал — полосы 2–3"></button><button type="button" class="view12 tile17"><img loading="lazy" decoding="async" src="./a160.webp" alt="Журнал — полосы 10–11"></button></div><div class="line17 glass18 mag18" style="grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:321px;width:1460px"><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a077.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a127.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a118.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a036.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a152.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a149.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a074.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a121.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a055.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a061.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a085.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a166.webp" alt="Увеличить изображение"></button></div><div class="cap-line"><span class="pn">01.2</span><span class="tt">Газета «Гастрономический слёт»</span><span class="sb">4 полосы</span></div><div class="gl36 news36"><button type="button" class="view12 tile17"><img loading="lazy" decoding="async" src="./a176.webp" alt="Газета — первая полоса и сложенный экземпляр"></button><button type="button" class="view12 tile17"><img loading="lazy" decoding="async" src="./a109.webp" alt="Газета — задняя полоса 04"></button><button type="button" class="view12 tile17"><img loading="lazy" decoding="async" src="./a087.webp" alt="Газета — внутренний разворот 2–3"></button></div></section></div>
+<div class="sht" style="z-index:60;--bg:#7B4DFF"><section class="logos-sheet sheet" style="clip-path:polygon(0.00% 23.4px,1.02% 26.2px,3.17% 14.7px,4.30% 24.0px,5.86% 23.8px,8.63% 2.9px,11.75% 5.6px,13.19% 17.1px,15.63% 7.6px,18.48% 29.6px,19.83% 18.9px,20.84% 0.7px,22.13% 29.1px,24.11% 5.6px,26.49% 4.9px,29.35% 16.6px,32.30% 14.0px,34.73% 22.3px,35.86% 19.6px,37.76% 22.5px,39.15% 3.3px,41.91% 6.9px,44.57% 8.2px,46.55% 1.3px,49.16% 13.6px,50.24% 27.4px,52.34% 5.1px,53.70% 23.9px,55.01% 15.5px,56.48% 7.4px,58.67% 25.8px,61.55% 29.8px,62.47% 15.7px,65.06% 17.1px,67.86% 29.5px,68.83% 11.4px,70.37% 23.1px,71.32% 18.6px,74.27% 1.4px,76.15% 23.6px,79.10% 19.7px,80.51% 2.4px,83.21% 3.0px,85.17% 4.3px,87.85% 12.1px,89.72% 1.2px,92.79% 18.5px,93.87% 9.2px,95.74% 29.8px,98.54% 17.4px,100% 18.1px,100% 100%,0% 100%)">
+<section class="slide blk logos"><div class="hd"><div>Ангелина Ардуванова — графический дизайнер</div><div class="c"></div><div class="r pg">14</div></div><div class="ttl"><span class="dela grain t">Лого</span><img loading="lazy" decoding="async" class="stk in" src="./a020.png" style="left:0px;top:0px;height:131px;width:228px;transform:rotate(-3deg)" alt="типы"></div></section>
+<div class="proj logos-after"><div class="name17"><strong>Кулинарный форум</strong>гастрономический фестиваль</div><div class="line17 marks17" style="grid-template-columns:1fr 1.45fr;grid-auto-rows:515px;"><button type="button" class="view12 tile17 fit" style="background:white;padding:9.0%"><img loading="lazy" decoding="async" src="./a103.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a063.webp" alt="Увеличить изображение"></button></div><div class="name17"><strong>Старый Баку</strong>азербайджанская кухня</div><div class="line17 marks17" style="grid-template-columns:1fr 1.45fr;grid-auto-rows:515px;"><button type="button" class="view12 tile17 fit" style="background:#036047;padding:7%"><img loading="lazy" decoding="async" src="./a183.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" class="baku22" src="./a017.png" alt="Увеличить изображение"></button></div><div class="name17"><strong>Солнечный сбор</strong>натуральный мёд</div><div class="line17 marks17" style="grid-template-columns:1fr 1.45fr;grid-auto-rows:515px;"><button type="button" class="view12 tile17 fit" style="background:white;padding:6.0%"><img loading="lazy" decoding="async" src="./a133.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a156.webp" alt="Увеличить изображение"></button></div><div class="name17"><strong>Волна</strong>спортивные аксессуары · концепт</div><div class="line17 marks17" style="grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:515px;"><button type="button" class="view12 tile17 frag f0" style=""><img loading="lazy" decoding="async" src="./a188.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 frag f1" style=""><img loading="lazy" decoding="async" src="./a188.webp" alt="Увеличить изображение"></button></div><div class="name17"><strong>Лилия</strong>цветочная мастерская · концепт</div><div class="line17 marks17" style="grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:515px;"><button type="button" class="view12 tile17 frag f2" style=""><img loading="lazy" decoding="async" src="./a188.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 frag f3" style=""><img loading="lazy" decoding="async" src="./a188.webp" alt="Увеличить изображение"></button></div></div>
+</section></div>
+<section style="clip-path:polygon(0.00% 4.3px,1.88% 16.5px,3.41% 5.6px,5.46% 21.0px,7.04% 13.1px,8.16% 0.1px,9.51% 15.2px,10.35% 20.6px,11.47% 6.1px,12.27% 25.9px,14.23% 22.8px,15.99% 0.9px,17.26% 12.9px,18.19% 24.8px,19.53% 4.0px,21.62% 3.2px,23.90% 11.8px,25.55% 8.9px,27.08% 4.9px,27.87% 22.5px,28.99% 20.3px,30.07% 25.2px,32.29% 19.6px,34.29% 15.1px,36.24% 3.2px,37.76% 21.5px,38.82% 24.0px,41.03% 10.6px,42.37% 11.7px,43.74% 25.9px,45.12% 0.7px,46.00% 18.7px,48.38% 12.9px,49.93% 14.3px,51.91% 5.8px,53.65% 14.5px,55.42% 4.7px,56.43% 9.1px,58.71% 9.0px,60.43% 8.0px,61.33% 1.7px,63.42% 20.2px,64.77% 17.8px,66.63% 23.4px,68.95% 10.6px,71.33% 25.0px,73.04% 23.0px,74.59% 9.8px,75.73% 22.8px,76.73% 1.8px,78.80% 20.1px,80.34% 21.8px,81.15% 6.7px,82.37% 10.9px,83.38% 1.8px,84.67% 23.4px,87.04% 19.4px,88.57% 6.6px,90.90% 13.7px,92.84% 0.7px,93.92% 21.8px,95.98% 22.9px,97.71% 11.1px,99.41% 22.1px,100% 13.9px,100.00% calc(100% - 7.2px),97.99% calc(100% - 0.3px),96.12% calc(100% - 24.8px),95.35% calc(100% - 15.4px),93.55% calc(100% - 22.1px),91.85% calc(100% - 6.7px),90.44% calc(100% - 24.9px),88.20% calc(100% - 3.5px),87.31% calc(100% - 2.4px),86.54% calc(100% - 11.6px),85.58% calc(100% - 22.6px),83.76% calc(100% - 3.3px),82.13% calc(100% - 8.4px),80.58% calc(100% - 5.7px),79.57% calc(100% - 4.8px),78.21% calc(100% - 18.5px),76.57% calc(100% - 1.2px),74.65% calc(100% - 22.7px),72.63% calc(100% - 20.6px),71.89% calc(100% - 12.1px),71.06% calc(100% - 19.9px),70.04% calc(100% - 18.5px),68.89% calc(100% - 18.1px),67.63% calc(100% - 1.1px),66.26% calc(100% - 8.0px),64.03% calc(100% - 7.7px),62.46% calc(100% - 14.3px),60.15% calc(100% - 2.6px),58.42% calc(100% - 13.2px),56.46% calc(100% - 25.1px),55.22% calc(100% - 18.2px),53.61% calc(100% - 14.6px),52.78% calc(100% - 21.2px),50.42% calc(100% - 9.2px),49.16% calc(100% - 25.8px),48.25% calc(100% - 2.0px),47.40% calc(100% - 21.2px),45.40% calc(100% - 11.6px),43.64% calc(100% - 0.5px),41.84% calc(100% - 11.5px),40.24% calc(100% - 10.1px),38.85% calc(100% - 5.9px),38.04% calc(100% - 11.3px),36.89% calc(100% - 18.3px),34.80% calc(100% - 18.8px),33.31% calc(100% - 6.1px),31.94% calc(100% - 12.7px),30.16% calc(100% - 25.0px),29.29% calc(100% - 12.5px),27.74% calc(100% - 18.6px),25.53% calc(100% - 20.3px),23.75% calc(100% - 19.7px),21.91% calc(100% - 22.3px),20.02% calc(100% - 17.8px),18.88% calc(100% - 23.8px),17.51% calc(100% - 16.0px),15.40% calc(100% - 25.1px),13.02% calc(100% - 0.2px),11.77% calc(100% - 8.1px),10.39% calc(100% - 3.8px),8.74% calc(100% - 2.1px),7.51% calc(100% - 24.5px),5.54% calc(100% - 12.0px),4.63% calc(100% - 24.9px),2.73% calc(100% - 5.4px),1.44% calc(100% - 16.7px),0% calc(100% - 6.8px));z-index:70" class="slide blk torn section dark" id="part2"><div class="hd"><div>Ангелина Ардуванова — графический дизайнер</div><div class="c"></div><div class="r pg">15</div></div><div class="num">02</div><div class="ttl"><span class="dela grain t">Поли</span><img loading="lazy" decoding="async" class="stk in" src="./a011.png" style="left:0px;top:0px;height:279px;width:640px;transform:rotate(-2.5deg)" alt="графия"></div><div class="ds"><div class="k">в разделе</div><div class="list"><span>Путеводитель по Башкортостану</span><span>Каштанка</span><span>Аниме-календарь</span><span>UFD</span><span>Английский алфавит</span></div><div class="txt">Книги, календарь, лифлет и карточная игра для детей.</div></div></section>
+<div class="tick-w " style="z-index:85"><div class="tick" style="--rot:-2.2deg"><div class="run dela"><span>Полиграфия</span><b>✦</b><span>книги</span><b>✦</b><span>календари</span><b>✦</b><span>реклама</span><b>✦</b><span>Полиграфия</span><b>✦</b><span>книги</span><b>✦</b><span>календари</span><b>✦</b><span>реклама</span><b>✦</b><span>Полиграфия</span><b>✦</b><span>книги</span><b>✦</b><span>календари</span><b>✦</b><span>реклама</span><b>✦</b><span>Полиграфия</span><b>✦</b><span>книги</span><b>✦</b><span>календари</span><b>✦</b><span>реклама</span><b>✦</b><span>Полиграфия</span><b>✦</b><span>книги</span><b>✦</b><span>календари</span><b>✦</b><span>реклама</span><b>✦</b><span>Полиграфия</span><b>✦</b><span>книги</span><b>✦</b><span>календари</span><b>✦</b><span>реклама</span><b>✦</b><span>Полиграфия</span><b>✦</b><span>книги</span><b>✦</b><span>календари</span><b>✦</b><span>реклама</span><b>✦</b><span>Полиграфия</span><b>✦</b><span>книги</span><b>✦</b><span>календари</span><b>✦</b><span>реклама</span><b>✦</b><span>Полиграфия</span><b>✦</b><span>книги</span><b>✦</b><span>календари</span><b>✦</b><span>реклама</span><b>✦</b><span>Полиграфия</span><b>✦</b><span>книги</span><b>✦</b><span>календари</span><b>✦</b><span>реклама</span><b>✦</b><span>Полиграфия</span><b>✦</b><span>книги</span><b>✦</b><span>календари</span><b>✦</b><span>реклама</span><b>✦</b><span>Полиграфия</span><b>✦</b><span>книги</span><b>✦</b><span>календари</span><b>✦</b><span>реклама</span><b>✦</b><span>Полиграфия</span><b>✦</b><span>книги</span><b>✦</b><span>календари</span><b>✦</b><span>реклама</span><b>✦</b><span>Полиграфия</span><b>✦</b><span>книги</span><b>✦</b><span>календари</span><b>✦</b><span>реклама</span><b>✦</b><span>Полиграфия</span><b>✦</b><span>книги</span><b>✦</b><span>календари</span><b>✦</b><span>реклама</span><b>✦</b><span>Полиграфия</span><b>✦</b><span>книги</span><b>✦</b><span>календари</span><b>✦</b><span>реклама</span><b>✦</b></div></div></div>
+<div class="sht" style="z-index:80;--bg:#D8E0E3;--ac:#3D6C80"><section class="proj sheet guide14" style="clip-path:polygon(0.00% 24.4px,1.05% 27.7px,3.56% 7.7px,5.37% 1.0px,6.54% 19.5px,9.15% 5.7px,11.58% 11.4px,13.66% 25.0px,15.03% 5.2px,16.84% 29.3px,18.61% 25.2px,19.84% 22.6px,22.64% 11.0px,23.95% 3.0px,25.11% 8.7px,27.31% 26.2px,28.73% 27.9px,29.95% 15.0px,32.49% 27.1px,35.41% 28.6px,36.44% 26.0px,37.27% 13.8px,38.94% 13.0px,39.97% 12.3px,42.36% 20.1px,43.21% 23.9px,44.76% 16.2px,46.29% 20.2px,48.28% 26.2px,49.24% 11.9px,52.33% 0.7px,53.41% 21.6px,56.49% 2.5px,57.76% 20.8px,59.77% 27.8px,60.89% 3.9px,62.19% 12.8px,63.57% 14.5px,64.61% 17.4px,66.16% 6.6px,67.33% 9.5px,68.85% 29.3px,71.18% 25.9px,73.11% 2.8px,75.39% 22.2px,78.48% 0.2px,79.40% 23.6px,80.76% 0.4px,81.76% 24.2px,83.84% 27.6px,86.45% 14.4px,88.08% 10.4px,89.29% 27.7px,91.06% 14.2px,92.83% 16.4px,95.62% 19.5px,97.58% 20.3px,100% 18.3px,100% 100%,0% 100%)">
+<div class="proj-top rev"><div class="l"><div class="pn knot">02.1<svg class="oval" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0.8,17.6 L1.5,15.5 L2.5,13.4 L4.4,11.4 L6.0,9.3 L8.8,7.5 L11.8,5.8 L15.7,4.5 L19.2,3.0 L23.8,2.1 L28.2,1.1 L32.9,0.4 L37.8,-0.1 L42.9,-0.1 L47.9,-0.4 L53.1,0.0 L58.1,0.4 L63.2,0.8 L68.0,1.7 L72.8,2.6 L77.2,3.7 L81.3,5.0 L85.3,6.3 L89.3,7.6 L92.4,9.2 L94.6,11.0 L97.7,12.7 L98.9,14.6 L100.8,16.4 L101.3,18.3 L100.8,20.2 L101.6,22.2 L100.4,24.0 L98.9,25.9 L96.9,27.7 L94.6,29.5 L91.9,31.2 L88.8,32.8 L84.8,34.2 L81.3,35.8 L76.9,37.0 L72.1,38.0 L67.5,39.1 L62.3,39.7 L57.2,40.4 L52.0,40.7 L46.7,40.7 L41.5,40.7 L36.2,40.7 L31.4,39.9 L26.3,39.4 L22.0,38.2 L17.4,37.2 L13.2,35.9 L10.2,34.1 L6.7,32.5 L4.3,30.5 L1.2,28.7 L0.2,26.4 L-1.9,24.3 L-1.9,22.0 L-2.5,19.7 L-2.4,17.4 L-1.4,15.1 L-0.3,12.9 L2.2,10.8 L4.1,8.7 L7.2,6.9 L10.8,5.3 L14.2,3.6 L18.5,2.4"></path></svg></div><h2 style="font-size:55px;line-height:1.1">Путеводитель<br>по Башкортостану</h2><div class="tags">издание · вёрстка · обложка</div></div><div class="r"><div class="tx"><div class="p"><div class="k">Задача</div><p>Путеводитель по Республике Башкортостан, который хочется листать.</p></div><div class="p"><div class="k">Решение</div><p>Атмосферная фотография на обложке, вертикальная надпись на корешке, спокойная вёрстка разворотов с большим количеством воздуха.</p></div></div><div class="metas"><div class="meta"><div class="k">Программы</div><div class="sw"><span title="InDesign">Id</span><span title="Photoshop">Ps</span></div></div></div></div></div><div class="line17 glass18 travel18" style="grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:635px;width:1660px"><button type="button" class="view12 tile17 fit" style=""><img loading="lazy" decoding="async" src="./a155.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 fit green18" style=""><img loading="lazy" decoding="async" src="./a069.webp" alt="Увеличить изображение"></button></div><div class="line17 glass18 travel18" style="grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:614px;width:1660px"><button type="button" class="view12 tile17 fit" style=""><img loading="lazy" decoding="async" src="./a064.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 fit" style=""><img loading="lazy" decoding="async" src="./a167.webp" alt="Увеличить изображение"></button></div><div class="line17 macro19"><button type="button" class="view12 tile17 fit"><img loading="lazy" decoding="async" src="./a194.webp" alt="Увеличить изображение"></button></div>
+</section></div>
+<div class="sht" style="z-index:90;--bg:#EDE4D3;--ac:#8C3B2A"><section class="proj sheet" style="clip-path:polygon(0.00% 2.5px,1.23% 20.5px,2.43% 28.5px,5.20% 22.3px,7.10% 24.8px,8.49% 18.1px,10.17% 14.7px,13.22% 6.5px,15.78% 23.0px,16.81% 29.8px,18.67% 16.3px,20.20% 16.7px,23.23% 10.5px,25.75% 23.5px,28.57% 20.7px,30.39% 10.2px,32.11% 11.2px,34.97% 24.8px,36.30% 8.0px,37.23% 27.9px,38.20% 11.7px,39.45% 5.9px,42.44% 13.1px,44.73% 24.9px,46.76% 24.6px,49.36% 18.1px,51.49% 26.6px,53.87% 10.3px,56.76% 24.6px,59.78% 20.0px,61.63% 10.6px,63.89% 5.4px,66.40% 21.2px,69.25% 6.6px,71.41% 16.5px,73.62% 12.3px,74.47% 27.8px,77.38% 4.8px,80.30% 17.9px,81.15% 19.1px,82.67% 11.2px,83.75% 25.0px,86.07% 7.0px,88.21% 12.7px,91.29% 6.3px,93.69% 23.9px,96.56% 8.0px,99.38% 5.3px,100% 18.5px,100% 100%,0% 100%)">
+<div class="proj-top"><div class="l"><div class="pn knot">02.2<svg class="oval" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0.7,21.4 L0.4,19.2 L0.2,17.0 L0.9,14.8 L2.8,12.8 L4.5,10.8 L6.8,8.8 L9.7,7.1 L12.8,5.5 L16.4,4.0 L20.8,2.9 L24.9,1.8 L29.2,0.7 L34.1,0.2 L39.2,0.1 L44.2,-0.5 L49.3,-0.2 L54.4,0.1 L59.7,0.2 L64.6,1.0 L69.7,1.6 L74.3,2.6 L78.8,3.7 L82.4,5.3 L86.7,6.5 L90.2,8.0 L93.4,9.6 L95.3,11.5 L97.8,13.2 L99.3,15.1 L100.8,16.9 L101.4,18.8 L101.2,20.7 L101.3,22.7 L100.1,24.6 L98.4,26.4 L96.7,28.3 L94.2,30.0 L91.6,31.8 L88.1,33.4 L83.9,34.6 L80.4,36.3 L75.8,37.4 L70.7,38.2 L66.1,39.3 L60.9,39.9 L55.8,40.4 L50.5,40.7 L45.2,41.0 L39.9,41.0 L34.8,40.5 L30.1,39.6 L25.4,38.9 L20.8,37.9 L16.3,36.9 L12.8,35.2 L8.4,34.0 L6.2,31.9 L2.9,30.1 L1.2,28.0 L-0.6,25.9 L-2.0,23.6 L-2.5,21.4 L-3.0,19.0 L-2.3,16.7 L-1.4,14.5 L0.1,12.3 L1.9,10.1 L4.9,8.2 L7.8,6.3 L11.5,4.8"></path></svg></div><h2 style="font-size:110px">Каштанка</h2><div class="tags">книга · вёрстка · обложка</div></div><div class="r"><div class="tx"><div class="p"><div class="k">Задача</div><p>Издание рассказа А. П. Чехова «Каштанка» для серии внеклассного чтения.</p></div><div class="p"><div class="k">Решение</div><p>Обложка и вёрстка 22 полос: классическая книжная типографика, виньетки по полям, иллюстрации на всю полосу. Иллюстрации — Т. Кормера, моя часть — макет и вёрстка.</p></div></div><div class="metas"><div class="meta"><div class="k">Программы</div><div class="sw"><span title="InDesign">Id</span><span title="Illustrator">Ai</span></div></div></div></div></div><div class="line17 books19"><div class="pane19"><button type="button" class="view12 tile17 cut18" style="--shape:none;--scale:1.31;--dy:-3%"><img loading="lazy" decoding="async" src="./a115.webp" alt="Увеличить изображение"></button></div><div class="pane19"><button type="button" class="view12 tile17 cut18" style="--shape:polygon(14.25% 52.0%,40.25% 32.333333333333336%,41.75% 32.0%,65.0% 17.333333333333332%,66.5% 17.666666666666668%,86.5% 47.333333333333336%,86.75% 49.333333333333336%,61.75% 66.33333333333333%,60.75% 66.0%,34.25% 86.0%,32.75% 86.0%,14.25% 54.333333333333336%);--scale:1.28;--dy:-2%"><img loading="lazy" decoding="async" src="./a068.webp" alt="Увеличить изображение"></button></div><div class="pane19"><button type="button" class="view12 tile17 cut18" style="--shape:polygon(15.0% 52.0%,15.5% 50.333333333333336%,40.25% 36.0%,40.75% 34.333333333333336%,67.0% 20.666666666666668%,68.75% 20.666666666666668%,87.5% 48.0%,87.5% 50.0%,60.0% 67.0%,58.5% 67.66666666666667%,33.75% 83.0%,32.0% 82.66666666666667%);--scale:1.29;--dy:-2%"><img loading="lazy" decoding="async" src="./a111.webp" alt="Увеличить изображение"></button></div><div class="pane19"><button type="button" class="view12 tile17 cut18" style="--shape:polygon(14.75% 53.0%,30.5% 19.333333333333332%,32.0% 19.0%,57.5% 32.0%,58.75% 32.333333333333336%,84.5% 46.666666666666664%,85.25% 48.333333333333336%,71.25% 83.0%,69.75% 83.66666666666667%,41.25% 68.33333333333333%,40.75% 67.33333333333333%,15.0% 54.666666666666664%);--scale:1.29;--dy:-1%"><img loading="lazy" decoding="async" src="./a178.webp" alt="Увеличить изображение"></button></div></div></section></div>
+<div class="sht dark-w" style="z-index:100;--bg:#211E2C;--ac:#B79CFF"><section class="proj sheet calendar12" style="clip-path:polygon(0.00% 28.8px,2.83% 22.0px,4.19% 9.9px,6.66% 24.2px,7.53% 5.0px,10.41% 3.5px,12.75% 9.9px,15.06% 25.9px,17.23% 11.7px,18.80% 18.6px,21.07% 12.3px,22.97% 16.1px,24.40% 5.4px,26.54% 3.0px,28.74% 24.1px,31.47% 7.6px,33.25% 27.7px,34.89% 29.7px,36.18% 25.2px,37.11% 20.0px,39.79% 16.4px,42.07% 27.4px,45.19% 5.4px,47.22% 1.2px,48.92% 4.4px,50.12% 18.7px,51.15% 4.6px,52.00% 24.4px,53.39% 2.2px,55.65% 21.5px,57.93% 16.4px,59.99% 21.6px,61.53% 25.3px,63.95% 25.7px,66.83% 25.2px,68.85% 15.7px,71.37% 17.4px,72.26% 27.5px,73.55% 14.5px,75.42% 2.8px,77.58% 17.7px,80.28% 18.4px,81.81% 16.9px,84.85% 19.1px,87.61% 0.3px,90.03% 6.3px,91.23% 9.9px,92.47% 2.6px,93.79% 6.9px,95.20% 24.0px,96.22% 6.0px,97.18% 15.2px,98.54% 15.9px,99.92% 5.9px,100% 2.1px,100% 100%,0% 100%)">
+<div class="proj-top rev"><div class="l"><div class="pn knot">02.3<svg class="oval" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M-0.2,20.5 L-0.1,18.3 L0.4,16.1 L2.2,14.0 L3.6,11.9 L5.4,9.9 L7.8,8.0 L10.8,6.3 L14.4,4.8 L18.6,3.7 L22.6,2.5 L27.0,1.6 L31.6,0.8 L36.4,0.2 L41.3,-0.1 L46.4,-0.5 L51.5,-0.3 L56.6,0.3 L61.8,0.5 L66.7,1.3 L71.5,2.2 L76.1,3.2 L80.2,4.5 L84.0,5.9 L88.2,7.2 L91.2,8.8 L93.8,10.5 L97.1,12.1 L98.3,14.0 L100.3,15.8 L101.1,17.7 L101.8,19.6 L101.3,21.6 L100.2,23.4 L99.6,25.4 L98.0,27.2 L95.6,29.0 L92.5,30.6 L89.9,32.4 L86.7,34.0 L82.4,35.3 L78.4,36.7 L73.8,37.8 L68.9,38.7 L63.9,39.6 L58.7,40.0 L53.6,40.8 L48.3,40.8 L43.1,40.8 L38.0,40.4 L32.8,40.2 L27.9,39.5 L23.4,38.5 L18.6,37.6 L14.7,36.2 L10.7,34.8 L7.8,33.0 L4.3,31.3 L1.9,29.3 L0.1,27.1 L-1.0,24.9 L-2.5,22.7 L-3.1,20.4 L-2.4,18.1 L-2.2,15.8 L-0.5,13.6 L1.1,11.4 L3.5,9.4 L6.6,7.5 L9.6,5.8 L13.1,4.1"></path></svg></div><h2 style="font-size:66px">Аниме-календарь 2025</h2><div class="tags">календарь · настольный</div></div><div class="r"><div class="tx"><div class="p"><div class="k">Задача</div><p>Настольный перекидной календарь на 2025 год с любимыми аниме заказчика.</p></div><div class="p"><div class="k">Решение</div><p>12 листов с единой сеткой: кадр слева, градиентный фон в цвет персонажа, сетка месяца справа. Отдельно — основание-домик.</p></div></div><div class="metas"><div class="meta"><div class="k">Программы</div><div class="sw"><span title="Illustrator">Ai</span><span title="Photoshop">Ps</span></div></div></div></div></div><div class="line17 cal28"><div class="pane19"><button type="button" class="view12 tile17"><img loading="lazy" decoding="async" src="./a172.webp" alt="Увеличить изображение"></button></div><div class="pane19"><button type="button" class="view12 tile17"><img loading="lazy" decoding="async" src="./a106.webp" alt="Увеличить изображение"></button></div></div><div class="line17 glass18 months28"><button type="button" class="view12 tile17"><img loading="lazy" decoding="async" src="./a090.webp" alt="Календарь · 1"></button><button type="button" class="view12 tile17"><img loading="lazy" decoding="async" src="./a057.webp" alt="Календарь · 2"></button><button type="button" class="view12 tile17"><img loading="lazy" decoding="async" src="./a041.webp" alt="Календарь · 3"></button><button type="button" class="view12 tile17"><img loading="lazy" decoding="async" src="./a140.webp" alt="Календарь · 4"></button><button type="button" class="view12 tile17"><img loading="lazy" decoding="async" src="./a089.webp" alt="Календарь · 5"></button><button type="button" class="view12 tile17"><img loading="lazy" decoding="async" src="./a047.webp" alt="Календарь · 6"></button><button type="button" class="view12 tile17"><img loading="lazy" decoding="async" src="./a076.webp" alt="Календарь · 7"></button><button type="button" class="view12 tile17"><img loading="lazy" decoding="async" src="./a132.webp" alt="Календарь · 8"></button><button type="button" class="view12 tile17"><img loading="lazy" decoding="async" src="./a093.webp" alt="Календарь · 9"></button><button type="button" class="view12 tile17"><img loading="lazy" decoding="async" src="./a198.webp" alt="Календарь · 10"></button><button type="button" class="view12 tile17"><img loading="lazy" decoding="async" src="./a185.webp" alt="Календарь · 11"></button><button type="button" class="view12 tile17"><img loading="lazy" decoding="async" src="./a088.webp" alt="Календарь · 12"></button><button type="button" class="view12 tile17"><img loading="lazy" decoding="async" src="./a048.webp" alt="Развёртка основания"></button></div></section></div>
+<div class="sht" style="z-index:110;--bg:#F5D8E6;--ac:#E0187C"><section class="proj sheet u29" style="clip-path:polygon(0.00% 7.2px,1.21% 12.0px,2.41% 12.2px,3.51% 15.8px,5.64% 10.5px,8.33% 1.0px,11.40% 13.0px,12.61% 11.6px,14.41% 0.2px,16.86% 19.2px,19.05% 19.1px,21.96% 14.5px,24.05% 28.2px,26.92% 5.2px,28.01% 27.1px,30.27% 0.6px,31.58% 10.0px,33.35% 7.8px,34.89% 16.7px,37.82% 21.1px,40.81% 0.2px,42.30% 26.8px,44.48% 9.8px,45.91% 25.4px,49.03% 19.4px,51.59% 22.2px,54.15% 13.3px,56.85% 19.2px,59.79% 26.9px,61.28% 15.1px,63.00% 3.5px,64.51% 29.3px,66.21% 3.4px,68.07% 18.8px,70.77% 10.2px,73.03% 7.8px,76.12% 13.5px,78.79% 27.3px,81.25% 13.9px,83.68% 17.0px,86.10% 28.9px,87.78% 9.8px,89.26% 14.0px,91.99% 9.9px,94.00% 30.0px,95.39% 3.3px,96.35% 22.2px,97.35% 10.6px,99.73% 14.5px,100% 18.0px,100% 100%,0% 100%)">
+<div class="proj-top"><div class="l"><div class="pn knot">02.4<svg class="oval" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0.7,22.3 L0.5,20.2 L0.5,18.0 L1.3,15.9 L1.9,13.7 L3.7,11.7 L5.4,9.6 L8.0,7.8 L11.2,6.1 L14.8,4.6 L18.7,3.3 L23.2,2.4 L27.4,1.2 L32.1,0.6 L37.0,0.0 L42.0,-0.3 L47.1,-0.4 L52.2,-0.2 L57.4,0.0 L62.3,0.8 L67.2,1.5 L72.3,2.2 L76.8,3.3 L80.7,4.7 L85.2,5.8 L88.6,7.4 L92.1,8.9 L94.3,10.7 L97.3,12.4 L99.3,14.2 L100.4,16.1 L101.4,18.0 L101.8,19.9 L101.0,21.8 L100.2,23.7 L99.4,25.6 L97.3,27.4 L95.0,29.2 L92.4,30.9 L89.5,32.6 L85.9,34.1 L82.2,35.7 L77.9,37.0 L73.1,38.0 L68.4,39.0 L63.3,39.8 L58.0,40.1 L52.9,40.9 L47.6,41.1 L42.2,41.1 L37.2,40.5 L32.1,40.1 L27.2,39.4 L22.4,38.6 L18.2,37.4 L13.8,36.2 L10.8,34.4 L6.7,32.9 L3.8,31.1 L2.0,28.9 L0.3,26.8 L-1.9,24.7 L-2.9,22.4 L-2.5,20.1 L-3.0,17.7 L-2.1,15.4 L-0.6,13.2 L1.5,11.1 L4.2,9.2 L6.1,7.0 L9.4,5.3"></path></svg></div><h2 style="font-size:83px;line-height:1.07">UFD —<br>Уфимская<br>федерация дрифта</h2><div class="tags">дизайн лифлета</div></div><div class="r"><div class="tx"><div class="p"><div class="k">Задача</div><p>Разработать лифлет для Уфимской федерации дрифта.</p></div><div class="p"><div class="k">Решение</div><p>На внешней стороне разместила фотографии машин, контакты и QR-код. Внутри собрала программу заездов и цены. Розовые и жёлтые акценты выделяют главное.</p></div></div><div class="metas"><div class="meta"><div class="k">Программы</div><div class="sw"><span title="Illustrator">Ai</span><span title="Photoshop">Ps</span></div></div></div></div></div><div class="line17 ufd19 fold28"><div class="pane19"><button type="button" class="view12 tile17"><img loading="lazy" decoding="async" src="./a154.webp" alt="Увеличить изображение"></button></div><div class="pane19"><button type="button" class="view12 tile17"><img loading="lazy" decoding="async" src="./a060.webp" alt="Увеличить изображение"></button></div><div class="pane19"><button type="button" class="view12 tile17"><img loading="lazy" decoding="async" src="./a046.webp" alt="Увеличить изображение"></button></div></div></section></div><div class="sht" style="z-index:115;--bg:#EFECE9;--ac:#775847"><section class="proj sheet game22" style="clip-path:polygon(0.00% 7.2px,1.21% 12.0px,2.41% 12.2px,3.51% 15.8px,5.64% 10.5px,8.33% 1.0px,11.40% 13.0px,12.61% 11.6px,14.41% 0.2px,16.86% 19.2px,19.05% 19.1px,21.96% 14.5px,24.05% 28.2px,26.92% 5.2px,28.01% 27.1px,30.27% 0.6px,31.58% 10.0px,33.35% 7.8px,34.89% 16.7px,37.82% 21.1px,40.81% 0.2px,42.30% 26.8px,44.48% 9.8px,45.91% 25.4px,49.03% 19.4px,51.59% 22.2px,54.15% 13.3px,56.85% 19.2px,59.79% 26.9px,61.28% 15.1px,63.00% 3.5px,64.51% 29.3px,66.21% 3.4px,68.07% 18.8px,70.77% 10.2px,73.03% 7.8px,76.12% 13.5px,78.79% 27.3px,81.25% 13.9px,83.68% 17.0px,86.10% 28.9px,87.78% 9.8px,89.26% 14.0px,91.99% 9.9px,94.00% 30.0px,95.39% 3.3px,96.35% 22.2px,97.35% 10.6px,99.73% 14.5px,100% 18.0px,100% 100%,0% 100%)"><div class="proj-top rev"><div class="l"><div class="pn knot">02.5<svg class="oval" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0.7,21.4 L0.4,19.2 L0.2,17.0 L0.9,14.8 L2.8,12.8 L4.5,10.8 L6.8,8.8 L9.7,7.1 L12.8,5.5 L16.4,4.0 L20.8,2.9 L24.9,1.8 L29.2,0.7 L34.1,0.2 L39.2,0.1 L44.2,-0.5 L49.3,-0.2 L54.4,0.1 L59.7,0.2 L64.6,1.0 L69.7,1.6 L74.3,2.6 L78.8,3.7 L82.4,5.3 L86.7,6.5 L90.2,8.0 L93.4,9.6 L95.3,11.5 L97.8,13.2 L99.3,15.1 L100.8,16.9 L101.4,18.8 L101.2,20.7 L101.3,22.7 L100.1,24.6 L98.4,26.4 L96.7,28.3 L94.2,30.0 L91.6,31.8 L88.1,33.4 L83.9,34.6 L80.4,36.3 L75.8,37.4 L70.7,38.2 L66.1,39.3 L60.9,39.9 L55.8,40.4 L50.5,40.7 L45.2,41.0 L39.9,41.0 L34.8,40.5 L30.1,39.6 L25.4,38.9 L20.8,37.9 L16.3,36.9 L12.8,35.2 L8.4,34.0 L6.2,31.9 L2.9,30.1 L1.2,28.0 L-0.6,25.9 L-2.0,23.6 L-2.5,21.4 L-3.0,19.0 L-2.3,16.7 L-1.4,14.5 L0.1,12.3 L1.9,10.1 L4.9,8.2 L7.8,6.3 L11.5,4.8"></path></svg></div><h2 style="font-size:91px">Английский<br>алфавит</h2><div class="tags">карточная игра · Minecraft · 5+</div></div><div class="r"><div class="tx"><div class="p"><div class="k">Задача</div><p>Помочь детям от пяти лет запомнить английские буквы и первые слова через игру.</p></div><div class="p"><div class="k">Решение</div><p>На карточках собрала знакомые предметы из Minecraft, их названия, произношение и перевод. Коробку для набора оформила как игровой сундук.</p></div></div><div class="metas"><div class="meta"><div class="k">Формат</div><div class="v">Набор карточек и коробка</div></div></div></div></div><div class="line17 set22"><button type="button" class="view12 tile17 pane19 g22"><img loading="lazy" decoding="async" src="./a013.png" alt="Сундук и карточки"></button><button type="button" class="view12 tile17 pane19 g22"><img loading="lazy" decoding="async" src="./a008.png" alt="Английские слова и перевод"></button><button type="button" class="view12 tile17 pane19 g22"><img loading="lazy" decoding="async" src="./a027.png" alt="Слово GOLD из четырёх букв"></button></div></section></div>
+<section style="clip-path:polygon(0.00% 2.8px,1.90% 17.0px,4.20% 7.0px,5.35% 19.1px,7.18% 7.9px,9.05% 10.3px,11.07% 3.1px,12.17% 23.4px,13.50% 6.8px,15.57% 16.4px,16.55% 14.3px,18.38% 4.3px,20.20% 3.2px,21.49% 2.2px,22.56% 25.4px,23.96% 25.8px,25.42% 15.8px,27.61% 17.9px,28.52% 15.3px,30.31% 4.7px,31.19% 22.7px,32.78% 5.0px,34.26% 5.7px,36.32% 13.0px,37.22% 21.3px,38.10% 7.3px,38.88% 19.2px,39.80% 13.7px,40.68% 12.5px,42.55% 13.9px,44.04% 12.6px,45.50% 15.5px,46.38% 12.3px,47.51% 22.5px,49.80% 1.7px,50.77% 18.3px,52.45% 0.5px,54.35% 24.5px,55.79% 9.0px,57.47% 24.4px,58.64% 7.9px,59.68% 16.3px,61.19% 6.7px,62.57% 0.9px,63.82% 25.6px,65.52% 7.3px,67.81% 9.3px,68.96% 0.9px,69.93% 5.2px,71.04% 22.7px,72.21% 6.5px,73.95% 23.8px,75.17% 19.8px,76.51% 14.6px,78.23% 24.5px,80.22% 13.2px,82.35% 9.5px,83.72% 25.0px,85.36% 20.1px,86.62% 23.8px,88.37% 6.4px,90.65% 12.2px,91.95% 6.8px,92.85% 5.2px,94.73% 3.7px,95.89% 11.6px,97.53% 9.9px,99.57% 6.7px,100% 11.1px,100.00% calc(100% - 3.4px),98.90% calc(100% - 3.8px),96.96% calc(100% - 3.8px),95.12% calc(100% - 5.8px),93.31% calc(100% - 17.1px),91.99% calc(100% - 24.3px),90.17% calc(100% - 14.5px),89.36% calc(100% - 10.6px),88.19% calc(100% - 12.2px),85.91% calc(100% - 22.5px),85.07% calc(100% - 17.7px),82.79% calc(100% - 14.1px),81.90% calc(100% - 22.5px),80.46% calc(100% - 25.5px),78.27% calc(100% - 21.6px),75.99% calc(100% - 1.8px),73.94% calc(100% - 7.9px),72.98% calc(100% - 9.9px),71.27% calc(100% - 0.1px),69.79% calc(100% - 20.4px),68.24% calc(100% - 13.7px),67.02% calc(100% - 25.3px),65.87% calc(100% - 17.7px),64.07% calc(100% - 0.0px),61.68% calc(100% - 6.1px),59.30% calc(100% - 24.1px),57.07% calc(100% - 22.2px),55.68% calc(100% - 11.6px),54.37% calc(100% - 24.3px),53.59% calc(100% - 3.6px),51.27% calc(100% - 21.0px),49.37% calc(100% - 25.2px),47.76% calc(100% - 21.7px),46.30% calc(100% - 23.4px),45.45% calc(100% - 11.4px),43.76% calc(100% - 20.7px),42.33% calc(100% - 17.7px),39.98% calc(100% - 10.9px),38.92% calc(100% - 0.8px),36.76% calc(100% - 12.4px),35.38% calc(100% - 13.5px),34.45% calc(100% - 5.8px),33.33% calc(100% - 6.6px),31.17% calc(100% - 6.4px),30.29% calc(100% - 22.5px),28.63% calc(100% - 0.7px),26.77% calc(100% - 17.8px),24.96% calc(100% - 20.1px),23.53% calc(100% - 5.8px),21.56% calc(100% - 16.3px),19.65% calc(100% - 4.8px),18.30% calc(100% - 18.0px),16.93% calc(100% - 15.7px),15.42% calc(100% - 19.6px),14.11% calc(100% - 12.9px),12.00% calc(100% - 8.1px),10.97% calc(100% - 16.6px),10.02% calc(100% - 22.3px),8.84% calc(100% - 23.5px),7.22% calc(100% - 4.0px),5.62% calc(100% - 17.7px),4.08% calc(100% - 16.5px),2.74% calc(100% - 24.9px),1.72% calc(100% - 20.7px),0.95% calc(100% - 13.2px),0.11% calc(100% - 3.4px),0% calc(100% - 23.5px));z-index:120" class="slide blk torn section dark" id="part3"><div class="hd"><div>Ангелина Ардуванова — графический дизайнер</div><div class="c"></div><div class="r pg">20</div></div><div class="num">03</div><div class="ttl"><span class="dela grain t">Упак</span><img loading="lazy" decoding="async" class="stk in" src="./a025.png" style="left:0px;top:0px;height:274px;transform:rotate(-5deg)"></div><div class="ds"><div class="k">в разделе</div><div class="list"><span>Эчпочай</span><span>Развёртки упаковок</span></div><div class="txt">Упаковка с характером: от мудборда и эскизов до конструкции, развёртки и 3D-визуализации в Blender.</div></div></section>
+<div class="tick-w " style="z-index:135"><div class="tick" style="--rot:1.8deg"><div class="run dela"><span>Упаковка</span><b>✦</b><span>упаковка</span><b>✦</b><span>3D</span><b>✦</b><span>развёртки</span><b>✦</b><span>Упаковка</span><b>✦</b><span>упаковка</span><b>✦</b><span>3D</span><b>✦</b><span>развёртки</span><b>✦</b><span>Упаковка</span><b>✦</b><span>упаковка</span><b>✦</b><span>3D</span><b>✦</b><span>развёртки</span><b>✦</b><span>Упаковка</span><b>✦</b><span>упаковка</span><b>✦</b><span>3D</span><b>✦</b><span>развёртки</span><b>✦</b><span>Упаковка</span><b>✦</b><span>упаковка</span><b>✦</b><span>3D</span><b>✦</b><span>развёртки</span><b>✦</b><span>Упаковка</span><b>✦</b><span>упаковка</span><b>✦</b><span>3D</span><b>✦</b><span>развёртки</span><b>✦</b><span>Упаковка</span><b>✦</b><span>упаковка</span><b>✦</b><span>3D</span><b>✦</b><span>развёртки</span><b>✦</b><span>Упаковка</span><b>✦</b><span>упаковка</span><b>✦</b><span>3D</span><b>✦</b><span>развёртки</span><b>✦</b><span>Упаковка</span><b>✦</b><span>упаковка</span><b>✦</b><span>3D</span><b>✦</b><span>развёртки</span><b>✦</b><span>Упаковка</span><b>✦</b><span>упаковка</span><b>✦</b><span>3D</span><b>✦</b><span>развёртки</span><b>✦</b><span>Упаковка</span><b>✦</b><span>упаковка</span><b>✦</b><span>3D</span><b>✦</b><span>развёртки</span><b>✦</b><span>Упаковка</span><b>✦</b><span>упаковка</span><b>✦</b><span>3D</span><b>✦</b><span>развёртки</span><b>✦</b><span>Упаковка</span><b>✦</b><span>упаковка</span><b>✦</b><span>3D</span><b>✦</b><span>развёртки</span><b>✦</b><span>Упаковка</span><b>✦</b><span>упаковка</span><b>✦</b><span>3D</span><b>✦</b><span>развёртки</span><b>✦</b><span>Упаковка</span><b>✦</b><span>упаковка</span><b>✦</b><span>3D</span><b>✦</b><span>развёртки</span><b>✦</b><span>Упаковка</span><b>✦</b><span>упаковка</span><b>✦</b><span>3D</span><b>✦</b><span>развёртки</span><b>✦</b></div></div></div>
+<div class="sht" style="z-index:130;--bg:#E2E5D2;--ac:#5C7A2E"><section class="proj sheet" style="clip-path:polygon(0.00% 29.4px,0.96% 21.8px,2.90% 28.3px,4.67% 27.6px,5.86% 29.8px,7.64% 5.5px,9.27% 18.9px,10.18% 11.6px,11.04% 2.1px,12.26% 6.9px,13.73% 23.3px,15.51% 25.7px,18.41% 26.9px,21.41% 17.3px,23.78% 26.4px,25.86% 4.3px,27.89% 15.9px,29.13% 2.8px,30.39% 20.9px,33.08% 19.7px,34.89% 0.9px,35.74% 19.6px,37.79% 13.7px,39.01% 3.7px,40.26% 3.9px,42.46% 9.2px,44.57% 12.9px,46.66% 22.3px,49.28% 4.5px,52.31% 25.6px,55.03% 13.6px,58.04% 24.4px,59.42% 20.6px,62.20% 22.6px,65.10% 15.9px,67.47% 2.3px,69.82% 4.4px,72.31% 27.1px,74.00% 2.1px,74.93% 15.5px,76.12% 22.2px,78.35% 15.0px,80.72% 4.5px,82.61% 1.4px,84.70% 23.8px,85.88% 20.7px,88.99% 9.7px,90.31% 7.6px,93.05% 2.4px,95.66% 7.8px,98.23% 26.6px,100% 5.8px,100% 100%,0% 100%)">
+<div class="proj-top rev"><div class="l"><div class="pn knot">03.1<svg class="oval" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M-0.2,22.0 L-0.4,19.8 L-0.3,17.6 L0.9,15.4 L2.2,13.3 L4.3,11.4 L6.5,9.4 L8.6,7.5 L12.1,5.9 L15.2,4.3 L19.2,3.0 L23.9,2.2 L28.4,1.3 L32.8,0.3 L37.8,-0.0 L42.9,-0.2 L48.0,-0.2 L53.1,-0.1 L58.3,0.0 L63.2,0.9 L68.3,1.4 L72.8,2.6 L77.2,3.7 L82.0,4.6 L85.5,6.2 L89.4,7.6 L92.4,9.2 L95.5,10.9 L97.4,12.7 L99.1,14.5 L99.9,16.4 L101.2,18.3 L101.2,20.2 L101.5,22.2 L100.3,24.0 L99.2,26.0 L96.7,27.7 L95.1,29.6 L91.8,31.2 L88.4,32.7 L85.4,34.5 L80.9,35.6 L76.9,37.0 L72.4,38.2 L67.5,39.1 L62.4,39.8 L57.3,40.5 L51.9,40.6 L46.7,40.9 L41.3,41.0 L36.4,40.3 L31.2,40.1 L26.2,39.4 L21.8,38.3 L17.5,37.1 L13.4,35.8 L9.6,34.3 L6.2,32.6 L3.5,30.7 L1.5,28.6 L-0.2,26.4 L-1.4,24.2 L-2.6,22.0 L-2.9,19.7 L-2.3,17.4 L-1.2,15.1 L-0.2,12.9 L1.8,10.8 L4.5,8.8 L7.3,6.9 L9.9,4.9"></path></svg></div><h2 style="font-size:110px">Эчпочай</h2><div class="tags">упаковка · 3D · Blender</div></div><div class="r"><div class="tx"><div class="p"><div class="k">Задача</div><p>Упаковка башкирского чёрного чая с национальным характером, которую хочется взять в руки.</p></div><div class="p"><div class="k">Решение</div><p>Треугольная форма — отсылка к эчпочмаку. Башкирский орнамент по рёбрам, тёплая жёлто-зелёная палитра. Визуализация собрана и отрендерена в Blender.</p></div></div><div class="metas"><div class="meta"><div class="k">Программы</div><div class="sw"><span title="Illustrator">Ai</span><span title="Blender">Bl</span><span title="Photoshop">Ps</span></div></div></div></div></div><div class="line17 tea18" style="grid-template-columns:1fr;grid-auto-rows:1080px;"><button type="button" class="view12 tile17 fit" style=""><img loading="lazy" decoding="async" src="./a054.webp" alt="Увеличить изображение"></button></div>
+<div class="cap-line"><span class="pn">03.1</span><span class="tt">Эчпочай</span><span class="sb">мудборд → эскизы → чертёж</span></div><div class="area L-mosaic" style="height:1000px"><div class="cell contain" style="background:#F2EFF2;--cp:10px"><img loading="lazy" decoding="async" src="./a000.jpg"></div><div class="cell contain" style="background:#F2EFF2;--cp:10px"><img loading="lazy" decoding="async" src="./a042.webp"></div><div class="cell contain" style="background:#F2EFF2;--cp:10px"><img loading="lazy" decoding="async" src="./a177.webp"></div></div>
+<div class="cap-line"><span class="pn">03.1</span><span class="tt">Эчпочай</span><span class="sb">3D-визуализация</span></div><div class="area L-mosaicR" style="height:1000px"><div class="cell" style=""><img loading="lazy" decoding="async" src="./a067.webp"></div><div class="cell" style=""><img loading="lazy" decoding="async" src="./a163.webp"></div><div class="cell" style=""><img loading="lazy" decoding="async" src="./a193.webp"></div></div>
+</section></div>
+<div class="sht" style="z-index:140;--bg:#F2F0EA"><section class="proj sheet" style="clip-path:polygon(0.00% 12.4px,1.49% 25.3px,3.34% 15.9px,5.44% 10.2px,7.74% 27.0px,8.74% 16.8px,10.18% 19.7px,12.44% 1.4px,13.53% 15.9px,16.33% 23.9px,19.05% 4.1px,20.69% 17.3px,22.36% 6.9px,25.31% 19.1px,27.05% 14.3px,29.49% 22.8px,32.11% 10.0px,35.16% 22.9px,36.61% 5.2px,38.43% 7.8px,41.28% 0.3px,43.99% 4.9px,46.68% 13.0px,47.81% 29.6px,49.61% 29.3px,51.18% 7.1px,53.29% 5.8px,55.44% 21.2px,57.74% 0.2px,60.11% 8.0px,61.98% 25.7px,64.80% 4.0px,65.84% 22.6px,67.67% 21.2px,69.98% 29.7px,72.79% 29.8px,75.69% 17.1px,77.45% 4.9px,80.21% 14.8px,82.16% 8.8px,83.75% 15.1px,86.06% 9.3px,87.23% 17.9px,90.23% 16.8px,93.30% 5.4px,95.96% 16.1px,96.87% 5.2px,99.35% 24.6px,100% 20.5px,100% 100%,0% 100%)">
+<div class="proj-top"><div class="l"><div class="pn knot">03.2<svg class="oval" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0.8,17.6 L1.5,15.5 L2.5,13.4 L4.4,11.4 L6.0,9.3 L8.8,7.5 L11.8,5.8 L15.7,4.5 L19.2,3.0 L23.8,2.1 L28.2,1.1 L32.9,0.4 L37.8,-0.1 L42.9,-0.1 L47.9,-0.4 L53.1,0.0 L58.1,0.4 L63.2,0.8 L68.0,1.7 L72.8,2.6 L77.2,3.7 L81.3,5.0 L85.3,6.3 L89.3,7.6 L92.4,9.2 L94.6,11.0 L97.7,12.7 L98.9,14.6 L100.8,16.4 L101.3,18.3 L100.8,20.2 L101.6,22.2 L100.4,24.0 L98.9,25.9 L96.9,27.7 L94.6,29.5 L91.9,31.2 L88.8,32.8 L84.8,34.2 L81.3,35.8 L76.9,37.0 L72.1,38.0 L67.5,39.1 L62.3,39.7 L57.2,40.4 L52.0,40.7 L46.7,40.7 L41.5,40.7 L36.2,40.7 L31.4,39.9 L26.3,39.4 L22.0,38.2 L17.4,37.2 L13.2,35.9 L10.2,34.1 L6.7,32.5 L4.3,30.5 L1.2,28.7 L0.2,26.4 L-1.9,24.3 L-1.9,22.0 L-2.5,19.7 L-2.4,17.4 L-1.4,15.1 L-0.3,12.9 L2.2,10.8 L4.1,8.7 L7.2,6.9 L10.8,5.3 L14.2,3.6 L18.5,2.4"></path></svg></div><h2 style="font-size:98px">Развёртки упаковок</h2><div class="tags">конструкция · препресс</div></div><div class="r"><div class="tx"><div class="p"><div class="k">Задача</div><p>Спроектировать коробки, готовые к печати и сборке.</p></div><div class="p"><div class="k">Решение</div><p>Развёртки с клапанами, линиями реза, биговки и метками.<br>Слева — коробка-монстрик с отрываемой крышкой-ртом для ореховой пасты.<br>Справа — лавандовая упаковка с цветочным узором для дизайнерского платка.</p></div></div><div class="metas"><div class="meta"><div class="k">Программы</div><div class="sw"><span title="Illustrator">Ai</span></div></div></div></div></div><div class="area L-duo" style="height:700px"><div class="cell contain" style="background:#FFFFFF;--cp:20px"><img loading="lazy" decoding="async" src="./a059.webp"></div><div class="cell contain" style="background:#FFFFFF;--cp:20px"><img loading="lazy" decoding="async" src="./a139.webp"></div></div>
+</section></div>
+<section style="clip-path:polygon(0.00% 14.3px,1.98% 19.4px,4.15% 7.4px,6.49% 14.7px,8.46% 19.6px,10.74% 7.1px,12.08% 18.7px,13.79% 19.5px,15.12% 24.8px,15.87% 18.8px,17.22% 0.7px,19.08% 1.3px,20.20% 8.4px,21.19% 4.3px,22.04% 22.0px,22.91% 4.2px,23.77% 23.6px,25.41% 21.4px,27.76% 12.9px,29.14% 10.1px,30.31% 15.5px,32.65% 13.1px,34.64% 23.1px,36.76% 17.4px,38.40% 2.5px,39.76% 22.2px,41.22% 17.7px,42.39% 15.2px,43.48% 20.4px,45.56% 0.5px,47.40% 2.5px,49.71% 4.6px,50.66% 23.2px,52.41% 0.3px,53.92% 21.6px,54.92% 19.6px,56.14% 11.5px,57.53% 1.4px,58.91% 13.6px,60.67% 14.0px,61.68% 15.7px,62.89% 23.4px,63.78% 20.2px,64.65% 14.6px,65.97% 12.0px,67.84% 20.7px,68.58% 23.0px,70.39% 2.7px,72.28% 21.1px,73.63% 22.8px,74.63% 11.8px,75.77% 21.4px,77.01% 6.5px,79.40% 10.7px,80.90% 18.2px,81.93% 21.1px,83.81% 12.8px,85.87% 22.8px,86.76% 25.0px,88.36% 20.3px,90.22% 25.0px,92.22% 6.3px,93.19% 10.4px,94.35% 6.0px,95.99% 13.1px,97.38% 19.7px,98.35% 11.5px,99.82% 15.9px,100% 15.3px,100.00% calc(100% - 0.0px),98.28% calc(100% - 9.3px),96.85% calc(100% - 14.9px),95.75% calc(100% - 20.7px),94.41% calc(100% - 9.5px),92.77% calc(100% - 1.3px),91.50% calc(100% - 25.8px),90.57% calc(100% - 10.1px),88.56% calc(100% - 12.3px),86.80% calc(100% - 22.0px),84.67% calc(100% - 11.1px),83.36% calc(100% - 0.3px),81.39% calc(100% - 3.6px),79.89% calc(100% - 3.2px),77.91% calc(100% - 11.9px),76.99% calc(100% - 15.2px),76.12% calc(100% - 9.1px),74.91% calc(100% - 19.8px),73.18% calc(100% - 5.6px),71.89% calc(100% - 11.7px),69.77% calc(100% - 9.1px),67.79% calc(100% - 1.9px),66.86% calc(100% - 20.2px),65.53% calc(100% - 1.2px),64.46% calc(100% - 11.0px),63.59% calc(100% - 9.8px),61.20% calc(100% - 2.0px),59.88% calc(100% - 8.3px),58.90% calc(100% - 24.6px),57.71% calc(100% - 5.1px),56.24% calc(100% - 1.9px),54.73% calc(100% - 4.6px),53.17% calc(100% - 3.8px),51.00% calc(100% - 13.1px),49.19% calc(100% - 5.8px),48.39% calc(100% - 6.3px),46.82% calc(100% - 0.0px),45.79% calc(100% - 24.1px),44.57% calc(100% - 4.8px),42.49% calc(100% - 7.4px),40.83% calc(100% - 13.6px),39.28% calc(100% - 1.2px),37.41% calc(100% - 8.5px),35.25% calc(100% - 25.2px),33.90% calc(100% - 22.3px),31.59% calc(100% - 4.6px),30.37% calc(100% - 23.6px),28.19% calc(100% - 5.6px),27.11% calc(100% - 22.4px),26.25% calc(100% - 4.9px),25.23% calc(100% - 7.3px),23.75% calc(100% - 3.6px),22.68% calc(100% - 25.6px),21.16% calc(100% - 12.1px),19.94% calc(100% - 25.9px),18.19% calc(100% - 12.6px),17.24% calc(100% - 19.0px),15.94% calc(100% - 23.6px),14.99% calc(100% - 15.0px),12.98% calc(100% - 16.0px),10.65% calc(100% - 25.7px),8.75% calc(100% - 1.9px),6.47% calc(100% - 13.0px),5.13% calc(100% - 8.0px),4.37% calc(100% - 5.2px),3.31% calc(100% - 6.5px),1.27% calc(100% - 3.4px),0.12% calc(100% - 15.3px),0% calc(100% - 20.4px));z-index:150" class="slide blk torn section dark" id="part4"><div class="hd"><div>Ангелина Ардуванова — графический дизайнер</div><div class="c"></div><div class="r pg">25</div></div><div class="num">04</div><div class="ttl"><span class="dela grain t">Веб</span><img loading="lazy" decoding="async" class="stk in" src="./a012.png" style="left:0px;top:0px;height:273px;width:524px;transform:rotate(-3deg)" alt="сайты"></div><div class="ds"><div class="k">в разделе</div><div class="list"><span>Айтимод</span><span>Бюро дубляжа</span><span>HealthLink — редизайн</span></div><div class="txt">Сайты и интерфейсы: лендинги, корпоративные сайты, редизайн и адаптив под все экраны.</div></div></section>
+<div class="tick-w " style="z-index:165"><div class="tick" style="--rot:-2.2deg"><div class="run dela"><span>Веб-дизайн</span><b>✦</b><span>сайты</span><b>✦</b><span>редизайн</span><b>✦</b><span>Веб-дизайн</span><b>✦</b><span>сайты</span><b>✦</b><span>редизайн</span><b>✦</b><span>Веб-дизайн</span><b>✦</b><span>сайты</span><b>✦</b><span>редизайн</span><b>✦</b><span>Веб-дизайн</span><b>✦</b><span>сайты</span><b>✦</b><span>редизайн</span><b>✦</b><span>Веб-дизайн</span><b>✦</b><span>сайты</span><b>✦</b><span>редизайн</span><b>✦</b><span>Веб-дизайн</span><b>✦</b><span>сайты</span><b>✦</b><span>редизайн</span><b>✦</b><span>Веб-дизайн</span><b>✦</b><span>сайты</span><b>✦</b><span>редизайн</span><b>✦</b><span>Веб-дизайн</span><b>✦</b><span>сайты</span><b>✦</b><span>редизайн</span><b>✦</b><span>Веб-дизайн</span><b>✦</b><span>сайты</span><b>✦</b><span>редизайн</span><b>✦</b><span>Веб-дизайн</span><b>✦</b><span>сайты</span><b>✦</b><span>редизайн</span><b>✦</b><span>Веб-дизайн</span><b>✦</b><span>сайты</span><b>✦</b><span>редизайн</span><b>✦</b><span>Веб-дизайн</span><b>✦</b><span>сайты</span><b>✦</b><span>редизайн</span><b>✦</b><span>Веб-дизайн</span><b>✦</b><span>сайты</span><b>✦</b><span>редизайн</span><b>✦</b><span>Веб-дизайн</span><b>✦</b><span>сайты</span><b>✦</b><span>редизайн</span><b>✦</b><span>Веб-дизайн</span><b>✦</b><span>сайты</span><b>✦</b><span>редизайн</span><b>✦</b><span>Веб-дизайн</span><b>✦</b><span>сайты</span><b>✦</b><span>редизайн</span><b>✦</b></div></div></div>
+<div class="sht" style="z-index:160;--bg:#E4E1F2;--ac:#4B3FD1"><section class="proj sheet" style="clip-path:polygon(0.00% 27.2px,2.78% 1.4px,4.14% 7.3px,6.65% 14.8px,8.79% 22.9px,10.97% 25.2px,12.03% 18.2px,15.06% 19.1px,16.16% 25.9px,19.21% 8.7px,21.11% 12.8px,22.15% 18.3px,23.72% 5.9px,26.01% 25.4px,28.22% 23.2px,30.63% 15.3px,33.64% 23.3px,35.78% 10.6px,37.22% 28.0px,39.70% 10.3px,40.84% 15.1px,41.84% 3.2px,43.68% 0.6px,46.42% 4.7px,49.42% 17.2px,50.30% 20.1px,51.22% 0.7px,53.18% 15.5px,55.27% 23.5px,56.59% 13.3px,59.25% 27.6px,61.32% 14.7px,64.37% 0.0px,66.88% 24.3px,68.23% 0.7px,69.82% 12.3px,72.93% 15.7px,74.03% 18.7px,75.32% 21.1px,76.85% 29.4px,79.00% 21.5px,80.38% 21.7px,83.19% 10.5px,84.25% 22.0px,85.76% 23.8px,88.77% 28.6px,91.51% 21.7px,93.74% 9.7px,95.29% 12.7px,97.26% 9.5px,98.56% 10.0px,100% 23.4px,100% 100%,0% 100%)">
+<div class="proj-top"><div class="l"><div class="pn knot">04.1<svg class="oval" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M-0.2,20.5 L-0.1,18.3 L0.4,16.1 L2.2,14.0 L3.6,11.9 L5.4,9.9 L7.8,8.0 L10.8,6.3 L14.4,4.8 L18.6,3.7 L22.6,2.5 L27.0,1.6 L31.6,0.8 L36.4,0.2 L41.3,-0.1 L46.4,-0.5 L51.5,-0.3 L56.6,0.3 L61.8,0.5 L66.7,1.3 L71.5,2.2 L76.1,3.2 L80.2,4.5 L84.0,5.9 L88.2,7.2 L91.2,8.8 L93.8,10.5 L97.1,12.1 L98.3,14.0 L100.3,15.8 L101.1,17.7 L101.8,19.6 L101.3,21.6 L100.2,23.4 L99.6,25.4 L98.0,27.2 L95.6,29.0 L92.5,30.6 L89.9,32.4 L86.7,34.0 L82.4,35.3 L78.4,36.7 L73.8,37.8 L68.9,38.7 L63.9,39.6 L58.7,40.0 L53.6,40.8 L48.3,40.8 L43.1,40.8 L38.0,40.4 L32.8,40.2 L27.9,39.5 L23.4,38.5 L18.6,37.6 L14.7,36.2 L10.7,34.8 L7.8,33.0 L4.3,31.3 L1.9,29.3 L0.1,27.1 L-1.0,24.9 L-2.5,22.7 L-3.1,20.4 L-2.4,18.1 L-2.2,15.8 L-0.5,13.6 L1.1,11.4 L3.5,9.4 L6.6,7.5 L9.6,5.8 L13.1,4.1"></path></svg></div><h2 style="font-size:110px">Айтимод</h2><div class="tags">веб-дизайн · адаптив · Figma</div></div><div class="r"><div class="tx"><div class="p"><div class="k">Задача</div><p>Обновить внутренние страницы сайта «Айтимод». В фирменном стиле был оформлен только лендинг, а дизайн остальных страниц устарел.</p></div><div class="p"><div class="k">Решение</div><p>Чистые сетки, крупная типографика, акцентные иллюстрации и 3D-объекты. Всё в стилистике «Айтимод». Каждый макет — в трёх разрешениях: 1920, 960 и 320.</p></div></div><div class="metas"><div class="meta"><div class="k">Программы</div><div class="sw"><span title="Figma">Fg</span></div></div></div></div></div><div class="devices18" style="height:920px"><div class="unit18 laptop18" style="width:1170px;left:174px;top:90px;transform:perspective(2700px) rotateY(8deg) rotateZ(-2deg);--offset:32%"><button type="button" class="view12 tile17 screen18" style=""><img loading="lazy" decoding="async" src="./a056.webp" alt="Увеличить изображение"></button></div><div class="unit18 mobile18 it22" style="width:337px;left:1259px;top:154px;transform:perspective(2700px) rotateY(-9deg) rotateZ(6deg);--offset:56.06%"><div class="os20 light" aria-hidden="true">9:41<i></i><b>▮▮▮ ◉ ▰</b></div><button type="button" class="view12 tile17 screen18" style=""><img loading="lazy" decoding="async" class="inter20" src="./a113.webp" alt="Увеличить изображение"></button></div></div><div class="cap-line"><span class="pn">04.1</span><span class="tt">Айтимод</span><span class="sb">Портфолио · 3D · разработка сайтов · Интерсити · геологоразведка</span></div><div class="line17 glass18 longs18" style="grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1790px;width:1590px"><button type="button" class="view12 tile17 long18"><img loading="lazy" decoding="async" src="./a100.webp" alt="Айтимод · Портфолио"></button><button type="button" class="view12 tile17 long18" style=""><img loading="lazy" decoding="async" src="./a062.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 long18" style=""><img loading="lazy" decoding="async" src="./a056.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 long18" style=""><img loading="lazy" decoding="async" src="./a095.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 long18" style=""><img loading="lazy" decoding="async" src="./a083.webp" alt="Увеличить изображение"></button></div>
+<div class="cap-line"><span class="pn">04.1</span><span class="tt">Адаптив</span><span class="sb">десктоп, планшет и смартфон</span></div><div class="line17 adaptive19"><button type="button" class="view12 tile17 fit"><img loading="lazy" decoding="async" src="./a145.webp" alt="Айтимод · планшет, ноутбук и смартфон"></button></div>
+</section></div>
+<div class="sht dark-w" style="z-index:170;--bg:#151417;--ac:#D9C9A3"><section class="proj sheet bureau28" style="clip-path:polygon(0.00% 14.6px,2.87% 7.4px,4.52% 6.7px,5.72% 27.5px,6.86% 16.8px,8.56% 27.8px,9.59% 4.0px,11.42% 1.1px,13.16% 22.7px,14.00% 17.2px,16.35% 3.2px,18.99% 1.5px,21.76% 4.3px,24.64% 27.1px,26.05% 1.3px,27.05% 4.6px,29.61% 8.1px,30.74% 24.8px,32.99% 3.0px,33.97% 7.3px,36.65% 26.9px,39.07% 14.2px,40.30% 10.0px,42.60% 26.3px,45.22% 10.2px,46.15% 2.0px,47.90% 0.6px,50.92% 15.5px,53.74% 19.7px,54.82% 9.1px,57.29% 14.0px,59.57% 18.1px,62.44% 15.3px,65.09% 27.6px,67.34% 0.4px,68.81% 13.4px,71.85% 13.6px,73.19% 8.9px,74.44% 22.1px,76.58% 17.2px,77.71% 18.7px,80.79% 5.6px,82.76% 24.9px,84.11% 28.3px,86.33% 19.6px,87.59% 29.3px,90.70% 12.9px,93.29% 16.9px,95.92% 7.0px,98.17% 28.5px,100% 19.7px,100% 100%,0% 100%)">
+<div class="proj-top rev"><div class="l"><div class="pn knot">04.2<svg class="oval" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0.7,22.3 L0.5,20.2 L0.5,18.0 L1.3,15.9 L1.9,13.7 L3.7,11.7 L5.4,9.6 L8.0,7.8 L11.2,6.1 L14.8,4.6 L18.7,3.3 L23.2,2.4 L27.4,1.2 L32.1,0.6 L37.0,0.0 L42.0,-0.3 L47.1,-0.4 L52.2,-0.2 L57.4,0.0 L62.3,0.8 L67.2,1.5 L72.3,2.2 L76.8,3.3 L80.7,4.7 L85.2,5.8 L88.6,7.4 L92.1,8.9 L94.3,10.7 L97.3,12.4 L99.3,14.2 L100.4,16.1 L101.4,18.0 L101.8,19.9 L101.0,21.8 L100.2,23.7 L99.4,25.6 L97.3,27.4 L95.0,29.2 L92.4,30.9 L89.5,32.6 L85.9,34.1 L82.2,35.7 L77.9,37.0 L73.1,38.0 L68.4,39.0 L63.3,39.8 L58.0,40.1 L52.9,40.9 L47.6,41.1 L42.2,41.1 L37.2,40.5 L32.1,40.1 L27.2,39.4 L22.4,38.6 L18.2,37.4 L13.8,36.2 L10.8,34.4 L6.7,32.9 L3.8,31.1 L2.0,28.9 L0.3,26.8 L-1.9,24.7 L-2.9,22.4 L-2.5,20.1 L-3.0,17.7 L-2.1,15.4 L-0.6,13.2 L1.5,11.1 L4.2,9.2 L6.1,7.0 L9.4,5.3"></path></svg></div><h2 style="font-size:110px">Бюро дубляжа</h2><div class="tags">веб-дизайн · лендинг · адаптив<span style="opacity:.87;letter-spacing:.01em"> · сайт в разработке</span></div></div><div class="r"><div class="tx"><div class="p"><div class="k">Задача</div><p>Лендинг студии, которая озвучивает и локализует видеоигры на русский язык.</p></div><div class="p"><div class="k">Решение</div><p>Нуарная детективная эстетика: студия — «бюро», каждая игра — «дело» с номером, штампом и датой релиза. Папки с делами, личная карточка студии и печатная машинка в типографике. Сделала десктопную версию сайта и адаптировала её под телефон.</p></div></div><div class="metas"><div class="meta"><div class="k">Программы</div><div class="sw"><span title="Figma">Fg</span><span title="Illustrator">Ai</span></div></div></div></div></div><div class="devices18" style="height:920px"><div class="unit18 laptop18" style="width:1180px;left:412px;top:85px;transform:perspective(2700px) rotateY(-10deg) rotateZ(2deg);--offset:0%"><button type="button" class="view12 tile17 screen18" style=""><img loading="lazy" decoding="async" src="./a040.webp" alt="Увеличить изображение"></button></div><div class="unit18 mobile18" style="width:335px;left:116px;top:152px;transform:perspective(2700px) rotateY(13deg) rotateZ(-8deg);--offset:0%"><div class="os20 " aria-hidden="true">9:41<i></i><b><svg viewBox="0 0 56 12"><path d="M0 11V8H3V11ZM4 11V6H7V11ZM8 11V4H11V11ZM12 11V1H15V11Z"/><path d="M18 4Q25 -2 32 4L30 6Q25 2 20 6ZM21 7Q25 3 29 7L27 9Q25 7 23 9ZM23.5 10Q25 8 26.5 10L25 12Z"/><rect x="35" y="2" width="18" height="9" rx="2" fill="none" stroke="white"/><rect x="36.5" y="3.5" width="15" height="6" rx="1"/><path d="M54 5h1.5v3H54Z"/></svg></b></div><button type="button" class="view12 tile17 screen18" style=""><img loading="lazy" decoding="async" src="./a101.webp" alt="Увеличить изображение"></button></div></div><div class="cap-line"><span class="pn">04.2</span><span class="tt">Бюро дубляжа</span><span class="sb">десктоп</span></div><div class="line17 glass18 " style="grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:253px;width:1410px"><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a040.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a051.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a065.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a143.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a086.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a191.webp" alt="Увеличить изображение"></button></div>
+<div class="cap-line"><span class="pn">04.2</span><span class="tt">Мобильная версия</span><span class="sb">от архива до контактов</span></div><div class="devices18 mobileShow19"><div class="line17 glass18 mobilePages19"><button type="button" class="view12 tile17 fit"><img loading="lazy" decoding="async" src="./a072.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 fit"><img loading="lazy" decoding="async" src="./a035.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 fit"><img loading="lazy" decoding="async" src="./a053.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 fit"><img loading="lazy" decoding="async" src="./a094.webp" alt="Увеличить изображение"></button></div><div class="unit18 mobile18 phone19"><div class="os20 " aria-hidden="true">9:41<i></i><b><svg viewBox="0 0 56 12"><path d="M0 11V8H3V11ZM4 11V6H7V11ZM8 11V4H11V11ZM12 11V1H15V11Z"/><path d="M18 4Q25 -2 32 4L30 6Q25 2 20 6ZM21 7Q25 3 29 7L27 9Q25 7 23 9ZM23.5 10Q25 8 26.5 10L25 12Z"/><rect x="35" y="2" width="18" height="9" rx="2" fill="none" stroke="white"/><rect x="36.5" y="3.5" width="15" height="6" rx="1"/><path d="M54 5h1.5v3H54Z"/></svg></b></div><button type="button" class="view12 tile17 screen18"><img loading="lazy" decoding="async" src="./a045.webp" alt="Мобильная версия"></button></div></div>
+</section></div>
+<div class="sht" style="z-index:180;--bg:#DCEFF3;--ac:#1976D1"><section class="proj sheet" style="clip-path:polygon(0.00% 7.7px,2.26% 16.7px,3.38% 23.7px,5.00% 22.5px,6.45% 17.0px,9.19% 18.1px,10.31% 20.9px,11.67% 4.2px,14.31% 6.2px,15.84% 1.4px,18.68% 17.2px,20.39% 13.8px,22.42% 11.2px,24.94% 12.6px,26.25% 18.1px,27.92% 5.8px,29.04% 25.0px,29.99% 29.1px,32.51% 22.0px,35.25% 9.1px,36.95% 16.4px,39.56% 3.1px,41.50% 3.2px,44.00% 5.6px,46.93% 14.0px,48.87% 5.5px,50.86% 27.7px,53.68% 13.6px,55.34% 5.8px,58.20% 21.7px,60.83% 16.1px,63.39% 24.0px,66.41% 15.6px,68.11% 29.2px,70.14% 8.2px,72.95% 10.3px,74.32% 0.3px,77.37% 7.7px,78.30% 29.4px,80.93% 10.7px,83.39% 17.6px,85.47% 8.1px,86.80% 3.8px,87.95% 21.2px,90.08% 8.9px,91.17% 9.9px,92.92% 29.7px,95.85% 15.6px,96.80% 9.3px,97.79% 16.8px,99.63% 25.2px,100% 22.7px,100% 100%,0% 100%)">
+<div class="proj-top"><div class="l"><div class="pn knot">04.3<svg class="oval" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M5.9,30.3 L4.3,28.2 L1.8,26.3 L0.8,24.2 L0.6,22.0 L0.0,19.8 L0.1,17.6 L0.3,15.4 L1.7,13.3 L4.4,11.4 L6.1,9.4 L8.4,7.4 L11.7,5.8 L15.6,4.5 L19.5,3.2 L23.5,1.9 L28.3,1.3 L32.7,0.3 L37.6,-0.3 L42.7,-0.4 L47.9,-0.3 L53.0,-0.1 L58.2,0.0 L63.2,0.8 L68.0,1.6 L72.8,2.5 L77.7,3.4 L81.6,4.8 L85.8,6.1 L89.0,7.7 L92.8,9.1 L94.8,11.0 L96.9,12.8 L98.9,14.5 L101.0,16.3 L101.1,18.3 L101.7,20.2 L101.2,22.1 L100.3,24.0 L99.1,25.9 L97.1,27.7 L95.5,29.6 L92.5,31.3 L89.3,33.0 L85.4,34.4 L81.5,35.9 L76.7,36.8 L72.4,38.2 L67.3,38.9 L62.4,39.8 L57.2,40.3 L52.0,40.7 L46.8,40.7 L41.5,40.8 L36.4,40.4 L31.2,40.2 L26.2,39.5 L21.6,38.5 L17.2,37.3 L13.7,35.7 L9.4,34.4 L6.3,32.6 L3.7,30.7 L1.5,28.6 L-0.0,26.5 L-1.9,24.3 L-2.9,22.0 L-2.7,19.7 L-3.0,17.4 L-1.3,15.1 L-0.9,12.8"></path></svg></div><h2 style="font-size:94px;line-height:1.09">HealthLink — редизайн</h2><div class="tags">редизайн · медицина · UI <span style="opacity:.84">· концепт сайта для условной поликлиники</span></div></div><div class="r"><div class="tx"><div class="p"><div class="k">Задача</div><p>Обновить макет сайта поликлиники 2024 года: дизайн устарел, а запись к врачу была спрятана в середину страницы.</p></div><div class="p"><div class="k">Решение</div><p>Фирменный стиль сохранён: логотип, градиент от синего к зелёному, светлый голубой фон и белые карточки. Запись к врачу вынесена на первый экран, у карточек врачей стаж, рейтинг и ближайшее время приёма. Сделана мобильная версия.</p></div></div><div class="metas"><div class="meta"><div class="k">Год</div><div class="v">2024 → 2026</div></div><div class="meta"><div class="k">Программы</div><div class="sw"><span title="Figma">Fg</span></div></div></div></div></div><div class="devices18" style="height:920px"><div class="unit18 laptop18" style="width:1160px;left:173px;top:106px;transform:perspective(2700px) rotateY(7deg) rotateZ(-1deg);--offset:0%"><button type="button" class="view12 tile17 screen18" style=""><img loading="lazy" decoding="async" src="./a144.webp" alt="Увеличить изображение"></button></div><div class="unit18 mobile18" style="width:345px;left:1265px;top:147px;transform:perspective(2700px) rotateY(-10deg) rotateZ(4deg);--offset:0%"><div class="os20 light" aria-hidden="true">9:41<i></i><b>▮▮▮ ◉ ▰</b></div><button type="button" class="view12 tile17 screen18" style=""><img loading="lazy" decoding="async" src="./a082.webp" alt="Увеличить изображение"></button></div></div><div class="cap-line"><span class="pn">04.3</span><span class="tt">HealthLink</span><span class="sb">десктоп</span></div><div class="line17 glass18 " style="grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:318px;width:1756px"><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a078.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a091.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a142.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a124.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a197.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 " style=""><img loading="lazy" decoding="async" src="./a189.webp" alt="Увеличить изображение"></button></div><div class="cap-line"><span class="pn">04.3</span><span class="tt">Мобильная версия</span><span class="sb">сервисы, врачи, запись и информация о клинике</span></div><div class="devices18 mobileShow19"><div class="line17 glass18 mobilePages19"><button type="button" class="view12 tile17 fit"><img loading="lazy" decoding="async" src="./a070.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 fit"><img loading="lazy" decoding="async" src="./a114.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 fit"><img loading="lazy" decoding="async" src="./a148.webp" alt="Увеличить изображение"></button><button type="button" class="view12 tile17 fit"><img loading="lazy" decoding="async" src="./a075.webp" alt="Увеличить изображение"></button></div><div class="unit18 mobile18 phone19"><div class="os20 light" aria-hidden="true">9:41<i></i><b>▮▮▮ ◉ ▰</b></div><button type="button" class="view12 tile17 screen18"><img loading="lazy" decoding="async" src="./a168.webp" alt="Мобильная версия"></button></div></div>
+<div class="cap-line"><span class="pn">04.3</span><span class="tt">HealthLink</span><span class="sb">было (2024) → стало (2026)</span></div><div class="area compare18 L-duo" style="height:620px"><div class="cell contain nobg" style=""><img loading="lazy" decoding="async" src="./a066.webp"></div><div class="cell contain nobg" style=""><img loading="lazy" decoding="async" src="./a125.webp"></div></div>
+
+</section></div>
+<section style="clip-path:polygon(0.00% 2.9px,0.95% 15.5px,1.97% 3.4px,3.48% 10.9px,4.56% 10.2px,6.69% 3.4px,7.74% 0.7px,8.86% 2.5px,11.23% 8.2px,13.61% 3.4px,15.85% 13.2px,17.73% 17.2px,18.91% 6.0px,20.77% 3.4px,21.52% 20.0px,23.31% 6.8px,24.90% 23.7px,26.10% 3.2px,27.52% 4.4px,28.86% 0.8px,30.87% 21.0px,32.22% 9.8px,33.38% 24.8px,35.57% 17.2px,36.59% 4.5px,38.60% 4.9px,40.47% 10.9px,41.25% 5.1px,43.51% 8.4px,45.36% 19.8px,46.75% 13.0px,48.92% 18.9px,50.51% 14.2px,51.99% 11.1px,53.84% 6.3px,56.01% 7.7px,57.12% 25.1px,57.88% 10.6px,59.53% 11.4px,61.64% 17.5px,63.21% 0.1px,65.58% 9.5px,66.91% 5.7px,67.96% 2.7px,68.91% 17.5px,70.14% 13.3px,71.95% 1.9px,73.95% 5.1px,76.02% 23.1px,77.50% 8.3px,79.07% 23.4px,81.43% 18.6px,82.83% 10.4px,84.72% 8.6px,86.77% 8.9px,88.45% 13.5px,90.06% 21.9px,92.27% 20.3px,94.07% 10.3px,95.46% 12.0px,97.60% 19.1px,98.48% 6.3px,99.32% 7.9px,100% 16.3px,100.00% calc(100% - 0.6px),98.02% calc(100% - 16.0px),96.50% calc(100% - 0.8px),95.74% calc(100% - 1.8px),93.55% calc(100% - 10.6px),92.73% calc(100% - 21.1px),91.19% calc(100% - 8.9px),89.81% calc(100% - 5.4px),89.02% calc(100% - 20.5px),86.82% calc(100% - 9.1px),85.13% calc(100% - 22.6px),84.36% calc(100% - 26.0px),83.44% calc(100% - 9.7px),82.60% calc(100% - 5.2px),81.61% calc(100% - 6.7px),80.13% calc(100% - 16.6px),78.57% calc(100% - 19.2px),76.27% calc(100% - 5.8px),74.94% calc(100% - 15.2px),73.87% calc(100% - 1.0px),71.75% calc(100% - 13.3px),70.40% calc(100% - 16.8px),69.21% calc(100% - 9.7px),68.24% calc(100% - 11.1px),66.98% calc(100% - 14.3px),64.79% calc(100% - 20.4px),62.96% calc(100% - 15.2px),60.79% calc(100% - 4.3px),58.48% calc(100% - 4.2px),56.28% calc(100% - 12.9px),54.38% calc(100% - 25.4px),53.59% calc(100% - 8.3px),52.66% calc(100% - 8.1px),51.51% calc(100% - 17.2px),49.38% calc(100% - 6.7px),47.97% calc(100% - 3.1px),47.11% calc(100% - 4.2px),46.27% calc(100% - 21.9px),45.05% calc(100% - 17.8px),43.05% calc(100% - 6.3px),41.56% calc(100% - 16.3px),40.07% calc(100% - 16.2px),39.22% calc(100% - 22.4px),36.83% calc(100% - 25.1px),34.78% calc(100% - 15.4px),33.69% calc(100% - 2.8px),32.23% calc(100% - 5.1px),30.47% calc(100% - 24.3px),29.29% calc(100% - 15.2px),28.19% calc(100% - 25.1px),26.37% calc(100% - 15.6px),24.79% calc(100% - 6.1px),22.49% calc(100% - 12.6px),20.16% calc(100% - 20.1px),17.95% calc(100% - 8.4px),16.15% calc(100% - 15.7px),15.30% calc(100% - 22.2px),14.08% calc(100% - 10.9px),13.34% calc(100% - 9.9px),12.44% calc(100% - 7.2px),10.33% calc(100% - 4.9px),8.39% calc(100% - 7.9px),6.61% calc(100% - 21.3px),5.47% calc(100% - 3.7px),3.18% calc(100% - 8.5px),1.16% calc(100% - 6.6px),0% calc(100% - 24.1px));z-index:190" class="slide blk torn section dark" id="part5"><div class="hd"><div>Ангелина Ардуванова — графический дизайнер</div><div class="c"></div><div class="r pg">34</div></div><div class="num">05</div><div class="ttl long"><span class="dela grain t">Одежда</span><img loading="lazy" decoding="async" class="stk in" src="./a010.png" style="left:0px;top:0px;height:230px;width:552px;transform:rotate(-3deg)" alt="принты"></div><div class="ds"><div class="k">в разделе</div><div class="list"><span>Дизайн футболок</span><span>Орнаменты</span></div><div class="txt">Три принта для футболок и пять орнаментов. Яркие цветовые акценты объединяют геометрические узоры и ручной леттеринг.</div></div></section>
+<div class="tick-w " style="z-index:205"><div class="tick" style="--rot:1.8deg"><div class="run dela"><span>Одежда</span><b>✦</b><span>футболки</span><b>✦</b><span>леттеринг</span><b>✦</b><span>орнаменты</span><b>✦</b><span>Одежда</span><b>✦</b><span>футболки</span><b>✦</b><span>леттеринг</span><b>✦</b><span>орнаменты</span><b>✦</b><span>Одежда</span><b>✦</b><span>футболки</span><b>✦</b><span>леттеринг</span><b>✦</b><span>орнаменты</span><b>✦</b><span>Одежда</span><b>✦</b><span>футболки</span><b>✦</b><span>леттеринг</span><b>✦</b><span>орнаменты</span><b>✦</b><span>Одежда</span><b>✦</b><span>футболки</span><b>✦</b><span>леттеринг</span><b>✦</b><span>орнаменты</span><b>✦</b><span>Одежда</span><b>✦</b><span>футболки</span><b>✦</b><span>леттеринг</span><b>✦</b><span>орнаменты</span><b>✦</b><span>Одежда</span><b>✦</b><span>футболки</span><b>✦</b><span>леттеринг</span><b>✦</b><span>орнаменты</span><b>✦</b><span>Одежда</span><b>✦</b><span>футболки</span><b>✦</b><span>леттеринг</span><b>✦</b><span>орнаменты</span><b>✦</b><span>Одежда</span><b>✦</b><span>футболки</span><b>✦</b><span>леттеринг</span><b>✦</b><span>орнаменты</span><b>✦</b><span>Одежда</span><b>✦</b><span>футболки</span><b>✦</b><span>леттеринг</span><b>✦</b><span>орнаменты</span><b>✦</b><span>Одежда</span><b>✦</b><span>футболки</span><b>✦</b><span>леттеринг</span><b>✦</b><span>орнаменты</span><b>✦</b><span>Одежда</span><b>✦</b><span>футболки</span><b>✦</b><span>леттеринг</span><b>✦</b><span>орнаменты</span><b>✦</b><span>Одежда</span><b>✦</b><span>футболки</span><b>✦</b><span>леттеринг</span><b>✦</b><span>орнаменты</span><b>✦</b><span>Одежда</span><b>✦</b><span>футболки</span><b>✦</b><span>леттеринг</span><b>✦</b><span>орнаменты</span><b>✦</b><span>Одежда</span><b>✦</b><span>футболки</span><b>✦</b><span>леттеринг</span><b>✦</b><span>орнаменты</span><b>✦</b><span>Одежда</span><b>✦</b><span>футболки</span><b>✦</b><span>леттеринг</span><b>✦</b><span>орнаменты</span><b>✦</b></div></div></div>
+<div class="sht" style="z-index:200;--bg:#ECEAE6"><section class="proj sheet tshirt13" style="clip-path:polygon(0.00% 15.6px,1.46% 22.2px,4.12% 19.4px,5.00% 7.2px,6.61% 29.3px,8.96% 15.9px,11.32% 3.2px,13.72% 19.6px,15.04% 10.8px,16.82% 28.7px,18.50% 0.8px,21.20% 25.9px,22.82% 21.8px,25.89% 11.8px,28.25% 16.4px,30.34% 16.1px,33.11% 27.6px,36.07% 3.9px,38.86% 3.5px,40.05% 4.5px,41.08% 13.2px,42.15% 13.1px,45.03% 12.3px,46.04% 22.7px,48.08% 5.5px,49.68% 7.7px,51.81% 27.7px,53.06% 13.1px,54.51% 18.9px,57.38% 6.5px,58.53% 10.3px,60.62% 13.5px,62.85% 6.9px,64.89% 4.3px,67.06% 9.1px,69.75% 15.1px,70.71% 18.6px,72.27% 13.9px,73.31% 20.0px,74.77% 1.5px,76.64% 5.0px,78.56% 5.4px,79.89% 4.1px,81.14% 25.8px,82.34% 10.9px,84.49% 5.1px,85.72% 8.2px,88.57% 26.3px,90.89% 2.0px,92.20% 21.7px,93.68% 3.4px,95.25% 27.4px,96.50% 24.6px,97.43% 19.2px,100.00% 0.8px,100% 27.6px,100% 100%,0% 100%)">
+<div class="proj-top rev"><div class="l"><div class="pn knot">05.1<svg class="oval" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0.7,21.4 L0.4,19.2 L0.2,17.0 L0.9,14.8 L2.8,12.8 L4.5,10.8 L6.8,8.8 L9.7,7.1 L12.8,5.5 L16.4,4.0 L20.8,2.9 L24.9,1.8 L29.2,0.7 L34.1,0.2 L39.2,0.1 L44.2,-0.5 L49.3,-0.2 L54.4,0.1 L59.7,0.2 L64.6,1.0 L69.7,1.6 L74.3,2.6 L78.8,3.7 L82.4,5.3 L86.7,6.5 L90.2,8.0 L93.4,9.6 L95.3,11.5 L97.8,13.2 L99.3,15.1 L100.8,16.9 L101.4,18.8 L101.2,20.7 L101.3,22.7 L100.1,24.6 L98.4,26.4 L96.7,28.3 L94.2,30.0 L91.6,31.8 L88.1,33.4 L83.9,34.6 L80.4,36.3 L75.8,37.4 L70.7,38.2 L66.1,39.3 L60.9,39.9 L55.8,40.4 L50.5,40.7 L45.2,41.0 L39.9,41.0 L34.8,40.5 L30.1,39.6 L25.4,38.9 L20.8,37.9 L16.3,36.9 L12.8,35.2 L8.4,34.0 L6.2,31.9 L2.9,30.1 L1.2,28.0 L-0.6,25.9 L-2.0,23.6 L-2.5,21.4 L-3.0,19.0 L-2.3,16.7 L-1.4,14.5 L0.1,12.3 L1.9,10.1 L4.9,8.2 L7.8,6.3 L11.5,4.8"></path></svg></div><h2 style="font-size:110px">Серия футболок</h2><div class="tags">принт · леттеринг · конкурс</div></div><div class="r"><div class="tx"><div class="p"><div class="k">Задача</div><p>Разработать серию принтов для футболок на конкурс Befree.</p></div><div class="p"><div class="k">Решение</div><p>Каждая футболка — фраза-характер, написанная от руки в граффити-стилистике, с гранж-фактурой и ярким акцентным цветом.</p></div></div><div class="metas"><div class="meta"><div class="k">Программы</div><div class="sw"><span title="Procreate">Pr</span><span title="Illustrator">Ai</span><span title="Photoshop">Ps</span></div></div></div></div></div><div class="spin-stage" id="tees"><div class="spin-word dela">Принты</div><figure class="tee l" style="--d:0.0s"><div class="tee-float"><div class="tee-rot"><img loading="lazy" decoding="async" class="f" src="./a137.webp"><img loading="lazy" decoding="async" class="b" src="./a151.webp"></div></div><div class="tee-sh"></div><figcaption><b>Всего лишь моё сердце</b></figcaption></figure><figure class="tee c" style="--d:-1.6s"><div class="tee-float"><div class="tee-rot"><img loading="lazy" decoding="async" class="f" src="./a159.webp"><img loading="lazy" decoding="async" class="b" src="./a153.webp"></div></div><div class="tee-sh"></div><figcaption><b>Суета не моя тема</b></figcaption></figure><figure class="tee r" style="--d:-3.2s"><div class="tee-float"><div class="tee-rot"><img loading="lazy" decoding="async" class="f" src="./a097.webp"><img loading="lazy" decoding="async" class="b" src="./a158.webp"></div></div><div class="tee-sh"></div><figcaption><b>Сахарная личность</b></figcaption></figure><div class="spin-hint">перёд ⟷ спина</div></div>
+<div class="cap-line"><span class="pn">05.1</span><span class="tt">Серия футболок</span><span class="sb">обложки и мокапы</span></div><div class="line17 glass18 covers28"><button class="view12 tile17"><img loading="lazy" decoding="async" src="./a004.jpg"></button><button class="view12 tile17"><img loading="lazy" decoding="async" src="./a001.jpg"></button><button class="view12 tile17"><img loading="lazy" decoding="async" src="./a003.jpg"></button></div><div class="line17 glass18 pair28"><button class="view12 tile17"><img loading="lazy" decoding="async" src="./a006.jpg" alt="Увеличить изображение"></button><button class="view12 tile17"><img loading="lazy" decoding="async" src="./a112.webp" alt="Увеличить изображение"></button></div><div class="line17 glass18 pair28"><button class="view12 tile17"><img loading="lazy" decoding="async" src="./a018.png" alt="Увеличить изображение"></button><button class="view12 tile17"><img loading="lazy" decoding="async" src="./a002.jpg" alt="Увеличить изображение"></button></div></section></div><div class="sht dark-w" style="z-index:210;--bg:#302C40;--ac:#C6ACFF"><section class="proj sheet ornamentPaper" style="clip-path:polygon(0.00% 15.6px,1.46% 22.2px,4.12% 19.4px,5.00% 7.2px,6.61% 29.3px,8.96% 15.9px,11.32% 3.2px,13.72% 19.6px,15.04% 10.8px,16.82% 28.7px,18.50% 0.8px,21.20% 25.9px,22.82% 21.8px,25.89% 11.8px,28.25% 16.4px,30.34% 16.1px,33.11% 27.6px,36.07% 3.9px,38.86% 3.5px,40.05% 4.5px,41.08% 13.2px,42.15% 13.1px,45.03% 12.3px,46.04% 22.7px,48.08% 5.5px,49.68% 7.7px,51.81% 27.7px,53.06% 13.1px,54.51% 18.9px,57.38% 6.5px,58.53% 10.3px,60.62% 13.5px,62.85% 6.9px,64.89% 4.3px,67.06% 9.1px,69.75% 15.1px,70.71% 18.6px,72.27% 13.9px,73.31% 20.0px,74.77% 1.5px,76.64% 5.0px,78.56% 5.4px,79.89% 4.1px,81.14% 25.8px,82.34% 10.9px,84.49% 5.1px,85.72% 8.2px,88.57% 26.3px,90.89% 2.0px,92.20% 21.7px,93.68% 3.4px,95.25% 27.4px,96.50% 24.6px,97.43% 19.2px,100.00% 0.8px,100% 27.6px,100% 100%,0% 100%)"><div class="area ornament11"><div class="ornhead"><div class="pn knot">05.2<svg class="oval" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0.7,21.4 L0.4,19.2 L0.2,17.0 L0.9,14.8 L2.8,12.8 L4.5,10.8 L6.8,8.8 L9.7,7.1 L12.8,5.5 L16.4,4.0 L20.8,2.9 L24.9,1.8 L29.2,0.7 L34.1,0.2 L39.2,0.1 L44.2,-0.5 L49.3,-0.2 L54.4,0.1 L59.7,0.2 L64.6,1.0 L69.7,1.6 L74.3,2.6 L78.8,3.7 L82.4,5.3 L86.7,6.5 L90.2,8.0 L93.4,9.6 L95.3,11.5 L97.8,13.2 L99.3,15.1 L100.8,16.9 L101.4,18.8 L101.2,20.7 L101.3,22.7 L100.1,24.6 L98.4,26.4 L96.7,28.3 L94.2,30.0 L91.6,31.8 L88.1,33.4 L83.9,34.6 L80.4,36.3 L75.8,37.4 L70.7,38.2 L66.1,39.3 L60.9,39.9 L55.8,40.4 L50.5,40.7 L45.2,41.0 L39.9,41.0 L34.8,40.5 L30.1,39.6 L25.4,38.9 L20.8,37.9 L16.3,36.9 L12.8,35.2 L8.4,34.0 L6.2,31.9 L2.9,30.1 L1.2,28.0 L-0.6,25.9 L-2.0,23.6 L-2.5,21.4 L-3.0,19.0 L-2.3,16.7 L-1.4,14.5 L0.1,12.3 L1.9,10.1 L4.9,8.2 L7.8,6.3 L11.5,4.8"></path></svg></div><h2 class="dela">Орнаменты</h2><p class="anime14">По мотивам аниме «Киберпанк: Бегущие по краю»</p></div><div class="ornrow"><button type="button" aria-label="Увеличить — Повторяющийся мотив на тёмном фоне"><img loading="lazy" decoding="async" src="./a009.png" alt="Повторяющийся мотив на тёмном фоне"></button><div class="ribbons11"><button type="button" aria-label="Увеличить — Леттеринг на розовом фоне"><img loading="lazy" decoding="async" src="./a019.png" alt="Леттеринг на розовом фоне"></button><button type="button" aria-label="Увеличить — Абстракция на салатовом фоне"><img loading="lazy" decoding="async" src="./a026.png" alt="Абстракция на салатовом фоне"></button><button type="button" aria-label="Увеличить — Растительный орнамент"><img loading="lazy" decoding="async" src="./a021.png" alt="Растительный орнамент"></button></div><button type="button" aria-label="Увеличить — Радиальный орнамент"><img loading="lazy" decoding="async" src="./a015.png" alt="Радиальный орнамент"></button></div></div></section></div>
+<div class="tick-w fin" style="z-index:225"><div class="tick" style="--rot:1.6deg"><div class="run dela"><span>графический дизайнер</span><b>✦</b><span>Лина</span><b>✦</b><span>спасибо</span><b>✦</b><span>портфолио 2026</span><b>✦</b><span>графический дизайнер</span><b>✦</b><span>Лина</span><b>✦</b><span>спасибо</span><b>✦</b><span>портфолио 2026</span><b>✦</b><span>графический дизайнер</span><b>✦</b><span>Лина</span><b>✦</b><span>спасибо</span><b>✦</b><span>портфолио 2026</span><b>✦</b><span>графический дизайнер</span><b>✦</b><span>Лина</span><b>✦</b><span>спасибо</span><b>✦</b><span>портфолио 2026</span><b>✦</b><span>графический дизайнер</span><b>✦</b><span>Лина</span><b>✦</b><span>спасибо</span><b>✦</b><span>портфолио 2026</span><b>✦</b><span>графический дизайнер</span><b>✦</b><span>Лина</span><b>✦</b><span>спасибо</span><b>✦</b><span>портфолио 2026</span><b>✦</b><span>графический дизайнер</span><b>✦</b><span>Лина</span><b>✦</b><span>спасибо</span><b>✦</b><span>портфолио 2026</span><b>✦</b><span>графический дизайнер</span><b>✦</b><span>Лина</span><b>✦</b><span>спасибо</span><b>✦</b><span>портфолио 2026</span><b>✦</b><span>графический дизайнер</span><b>✦</b><span>Лина</span><b>✦</b><span>спасибо</span><b>✦</b><span>портфолио 2026</span><b>✦</b><span>графический дизайнер</span><b>✦</b><span>Лина</span><b>✦</b><span>спасибо</span><b>✦</b><span>портфолио 2026</span><b>✦</b><span>графический дизайнер</span><b>✦</b><span>Лина</span><b>✦</b><span>спасибо</span><b>✦</b><span>портфолио 2026</span><b>✦</b><span>графический дизайнер</span><b>✦</b><span>Лина</span><b>✦</b><span>спасибо</span><b>✦</b><span>портфолио 2026</span><b>✦</b><span>графический дизайнер</span><b>✦</b><span>Лина</span><b>✦</b><span>спасибо</span><b>✦</b><span>портфолио 2026</span><b>✦</b><span>графический дизайнер</span><b>✦</b><span>Лина</span><b>✦</b><span>спасибо</span><b>✦</b><span>портфолио 2026</span><b>✦</b><span>графический дизайнер</span><b>✦</b><span>Лина</span><b>✦</b><span>спасибо</span><b>✦</b><span>портфолио 2026</span><b>✦</b><span>графический дизайнер</span><b>✦</b><span>Лина</span><b>✦</b><span>спасибо</span><b>✦</b><span>портфолио 2026</span><b>✦</b></div></div></div>
+<section style="clip-path:polygon(0.00% 16.6px,0.77% 7.2px,1.87% 19.1px,3.73% 23.2px,4.60% 11.0px,5.38% 5.7px,6.95% 0.7px,8.01% 16.9px,9.65% 5.7px,11.36% 21.0px,12.10% 21.0px,14.00% 8.8px,14.98% 24.9px,16.27% 2.4px,17.16% 22.0px,18.90% 21.0px,20.84% 13.9px,23.20% 9.8px,24.85% 21.6px,26.61% 22.4px,28.30% 18.3px,29.10% 5.9px,30.31% 2.1px,31.43% 2.6px,32.62% 16.5px,33.96% 9.6px,35.04% 6.9px,37.33% 16.8px,39.07% 4.4px,41.02% 4.2px,42.38% 25.7px,44.18% 14.5px,46.05% 21.9px,48.07% 6.0px,48.85% 8.2px,50.03% 5.5px,52.33% 22.8px,53.58% 17.0px,54.97% 23.8px,56.46% 6.9px,57.60% 14.6px,58.77% 15.2px,61.00% 10.4px,62.09% 25.9px,63.67% 2.4px,64.48% 2.9px,66.25% 20.6px,67.68% 1.7px,69.05% 25.9px,70.66% 25.2px,72.82% 0.3px,74.75% 17.7px,76.38% 6.9px,78.18% 2.9px,79.63% 11.8px,81.95% 22.8px,83.12% 13.0px,84.14% 23.7px,86.32% 7.8px,88.12% 15.8px,89.10% 19.8px,90.73% 20.2px,92.34% 0.0px,93.61% 0.5px,95.89% 22.8px,98.01% 8.0px,98.83% 22.8px,100% 2.2px,100.00% calc(100% - 12.6px),99.16% calc(100% - 19.8px),97.15% calc(100% - 3.3px),95.63% calc(100% - 14.3px),94.46% calc(100% - 22.7px),93.02% calc(100% - 5.5px),91.40% calc(100% - 19.0px),90.33% calc(100% - 8.1px),87.94% calc(100% - 16.9px),86.48% calc(100% - 13.5px),85.55% calc(100% - 5.8px),84.26% calc(100% - 15.3px),83.15% calc(100% - 5.7px),82.30% calc(100% - 16.4px),81.19% calc(100% - 23.5px),79.03% calc(100% - 1.8px),77.90% calc(100% - 17.4px),76.82% calc(100% - 3.4px),74.53% calc(100% - 14.8px),73.01% calc(100% - 20.4px),70.94% calc(100% - 5.0px),70.04% calc(100% - 11.2px),68.61% calc(100% - 12.1px),66.66% calc(100% - 17.5px),64.30% calc(100% - 2.6px),62.90% calc(100% - 8.8px),60.73% calc(100% - 6.5px),59.68% calc(100% - 11.7px),58.25% calc(100% - 7.2px),57.11% calc(100% - 24.0px),55.64% calc(100% - 22.4px),53.99% calc(100% - 1.3px),51.60% calc(100% - 21.7px),49.25% calc(100% - 24.1px),47.11% calc(100% - 4.3px),45.57% calc(100% - 5.6px),44.17% calc(100% - 1.5px),42.81% calc(100% - 25.6px),41.64% calc(100% - 20.4px),40.15% calc(100% - 11.0px),37.83% calc(100% - 25.9px),36.17% calc(100% - 18.7px),35.19% calc(100% - 7.7px),32.84% calc(100% - 15.1px),31.21% calc(100% - 19.4px),30.39% calc(100% - 15.2px),28.82% calc(100% - 22.2px),27.83% calc(100% - 25.0px),26.96% calc(100% - 4.8px),25.24% calc(100% - 17.6px),24.12% calc(100% - 3.1px),21.91% calc(100% - 6.4px),20.19% calc(100% - 16.1px),18.76% calc(100% - 15.2px),17.16% calc(100% - 24.3px),16.09% calc(100% - 18.6px),14.96% calc(100% - 10.3px),13.12% calc(100% - 7.8px),11.86% calc(100% - 19.5px),11.01% calc(100% - 11.9px),8.62% calc(100% - 25.9px),7.76% calc(100% - 5.5px),6.59% calc(100% - 24.3px),4.40% calc(100% - 22.9px),3.05% calc(100% - 4.1px),0.93% calc(100% - 18.3px),0% calc(100% - 25.7px));z-index:210" class="slide blk torn thanks dark"><div class="hd"><div>Ангелина Ардуванова — графический дизайнер</div><div class="c"></div><div class="r pg">37</div></div><div class="ttl"><span class="dela grain t">Спа</span><img loading="lazy" decoding="async" class="stk in" src="./a022.png" style="left:0px;top:0px;height:265px;width:433px;transform:rotate(-3.5deg)" alt="сибо"><svg class="wink18" style="overflow:visible;width:184px" viewBox="-8 -8 186 251" aria-label=";)"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M56 70 Q62 59 63 67 Q63 77 56 74 Z M49 139 Q58 156 30 180 M105 26 C163 78 149 161 83 210" stroke="#f4f1ec" stroke-width="55"/><path d="M56 70 Q62 59 63 67 Q63 77 56 74 Z M49 139 Q58 156 30 180 M105 26 C163 78 149 161 83 210" stroke="#16131a" stroke-width="41"/><path d="M56 70 Q62 59 63 67 Q63 77 56 74 Z M49 139 Q58 156 30 180 M105 26 C163 78 149 161 83 210" stroke="#c9b2f7" stroke-width="12"/></g></svg></div><div class="stars">✶✶✶</div><div class="inv">Хочешь обсудить проект? <a href="https://t.me/Lins66">Напиши мне в Telegram.</a></div><div class="ct"><div><div class="k">Telegram</div><div class="v"><a href="https://t.me/Lins66">@Lins66</a></div></div><div><div class="k">ВКонтакте</div><div class="v"><a href="https://vk.ru/its_silly">@its_silly</a></div></div><div><div class="k">Город</div><div class="v">Уфа</div></div></div></section></div><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="sept13" color-interpolation-filters="sRGB">
+<feColorMatrix in="SourceGraphic" values="0 0 0 0 .075 0 0 0 0 .058 0 0 0 0 .11 -.25 -.5 -.25 0 1" result="shade"/>
+<feComposite in="shade" in2="SourceAlpha" operator="in" result="shadow"/>
+<feComponentTransfer in="SourceAlpha" result="opaque"><feFuncA type="linear" slope="7" intercept="-6"/></feComponentTransfer>
+<feComposite in="SourceGraphic" in2="opaque" operator="in" result="face"/>
+<feComposite in="face" in2="shadow" operator="over"/>
+</filter><filter id="caramel" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="table" tableValues="0.0 0.1 0.2 0.307 0.419 0.537 0.659 0.774 0.874 0.944 1.0"/><feFuncG type="table" tableValues="0.0 0.1 0.2 0.302 0.406 0.511 0.618 0.722 0.822 0.913 1.0"/><feFuncB type="table" tableValues="0.0 0.1 0.2 0.293 0.382 0.464 0.542 0.628 0.728 0.857 1.0"/></feComponentTransfer></filter><filter id="paperrose" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="table" tableValues="0.0 0.1 0.2 0.313 0.432 0.565 0.704 0.83 0.93 0.978 1.0"/><feFuncG type="table" tableValues="0.0 0.1 0.2 0.3 0.401 0.501 0.602 0.702 0.802 0.901 1.0"/><feFuncB type="table" tableValues="0.0 0.1 0.2 0.295 0.389 0.477 0.563 0.654 0.754 0.872 1.0"/></feComponentTransfer></filter><filter id="blush" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="table" tableValues="0.0 0.1 0.2 0.315 0.436 0.573 0.716 0.845 0.945 0.987 1.0"/><feFuncG type="table" tableValues="0.0 0.1 0.2 0.3 0.4 0.5 0.601 0.701 0.801 0.901 1.0"/><feFuncB type="table" tableValues="0.0 0.1 0.2 0.308 0.419 0.538 0.661 0.776 0.876 0.946 1.0"/></feComponentTransfer></filter><clipPath id="fly18" clipPathUnits="objectBoundingBox"><polygon points="0.3375,0.07 0.4425,0.11 0.345,0.37333333333333335 0.24,0.33"/><polygon points="0.48,0.12333333333333334 0.5825,0.15333333333333332 0.635,0.18 0.695,0.2 0.8025,0.25666666666666665 0.72,0.5266666666666666 0.39,0.37666666666666665"/><polygon points=".238,.347 .35143,.385 .455,.460 .360,.738 .25143,.648 .139,.621"/><polygon points="0.49,0.4633333333333333 0.56,0.49333333333333335 0.6175,0.5266666666666666 0.6625,0.5366666666666666 0.705,0.5633333333333334 0.83,0.6066666666666667 0.7475,0.9033333333333333 0.3925,0.7466666666666667"/></clipPath><clipPath id="md190" clipPathUnits="objectBoundingBox"><path transform="scale(0.002777777777777778 0.004166666666666667)" d="M0 123 Q40 102 78 117 C105 60 167 72 229 44 L329 108 C280 136 206 130 163 195 Q122 194 59 240 H0Z"/></clipPath><clipPath id="md191" clipPathUnits="objectBoundingBox"><path transform="scale(0.002777777777777778 0.004166666666666667)" d="M31 119 L165 36 223 78 281 67 329 146 156 196 141 167 111 185Z"/></clipPath><clipPath id="md192" clipPathUnits="objectBoundingBox"><path transform="scale(0.002777777777777778 0.004166666666666667)" d="M67 67 Q78 54 119 50 L172 39 222 75 115 110Z M39 154 Q115 122 163 116 Q190 96 261 82 L320 122 Q252 137 218 164 Q183 161 94 213Z"/></clipPath><clipPath id="md193" clipPathUnits="objectBoundingBox"><path transform="scale(0.002777777777777778 0.004166666666666667)" d="M26 120 L122 24 C168 51 252 63 280 119 Q305 112 360 156 V240 H203 Q160 191 26 120Z"/></clipPath><clipPath id="md194" clipPathUnits="objectBoundingBox"><path transform="scale(0.002777777777777778 0.004166666666666667)" d="M146 49 Q175 42 265 50 L271 110 144 110Z M45 134 Q153 112 175 131 Q204 114 304 133 L314 201 Q216 185 175 202 Q151 189 37 201Z"/></clipPath><clipPath id="md195" clipPathUnits="objectBoundingBox"><path transform="scale(0.002777777777777778 0.004166666666666667)" d="M26 80 L85 10 Q199 52 209 80 Q258 95 336 143 L273 231Z"/></clipPath><clipPath id="md196" clipPathUnits="objectBoundingBox"><path transform="scale(0.002777777777777778 0.004166666666666667)" d="M0 122 Q35 103 66 121 C94 79 151 87 224 44 L327 110 C273 138 216 129 165 195 Q131 185 58 240 H0Z"/></clipPath><clipPath id="md197" clipPathUnits="objectBoundingBox"><path transform="scale(0.002777777777777778 0.004166666666666667)" d="M68 117 L153 36 295 114 215 204 213 204 68 122Z"/></clipPath><clipPath id="md198" clipPathUnits="objectBoundingBox"><path transform="scale(0.002777777777777778 0.004166666666666667)" d="M147 63 L191 32 274 74 271 93 231 130 147 82Z M68 120 L123 81 210 133 210 154 157 201 73 141Z"/></clipPath><clipPath id="md199" clipPathUnits="objectBoundingBox"><path transform="scale(0.002777777777777778 0.003703703703703704)" d="M58.4 110.6L148.6 58.6 209.1 87.4 208.7 106.5 218.4 100.1 289.4 133.9 288.8 146.2 203.3 220.4 130.3 175.5 130.1 159.9 120.3 169 58.7 131Z"/></clipPath><filter id="glassgame" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+<feColorMatrix in="SourceGraphic" result="art" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  8 9 -17 0 1.24"/>
+<feColorMatrix in="SourceGraphic" result="shade" values="0 0 0 0 .11 0 0 0 0 .10 0 0 0 0 .16 -.35 -.6 -.4 0 1.22"/>
+<feMerge><feMergeNode in="shade"/><feMergeNode in="art"/></feMerge></filter></defs></svg><dialog id="ornzoom" aria-label="Просмотр работы"><button aria-label="Закрыть">×</button></dialog><script>// Портфолио одной лентой: отмечает места для нарезки под Behance
+// и (в браузере) подгоняет ширину и плавно показывает блоки при прокрутке.
+(function () {
+  const q = new URLSearchParams(location.search), shot = q.has("shot");
+  if (shot && !q.has("anim")) document.body.classList.add("still");
+  const page = document.getElementById("page");
+
+  function top(el) { let y = 0; while (el && el !== page) { y += el.offsetTop; el = el.offsetParent; } return y; }
+
+  // где можно резать длинную картинку на куски для Behance: по стыкам листов и перед подзаголовками,
+  // но не через бегущие ленты и не через предметы, которые вылезают за край
+  function cuts() {
+    const ys = [], no = [];
+    page.querySelectorAll(".tick-w").forEach(t => { const y = top(t); no.push([y - 200, y + 140]); });
+    page.querySelectorAll(".cross .co").forEach(c => { const y = top(c.closest(".sht")) + c.offsetTop; no.push([y - 40, y + c.offsetHeight + 40]); });
+    for (const el of page.children) {
+      if (el.classList.contains("blk") && !el.classList.contains("torn")) ys.push(top(el), top(el) + el.offsetHeight);
+      if (el.classList.contains("sht")) {
+        el.querySelectorAll(".cap-line").forEach(c => ys.push(top(c) - 60));
+        el.querySelectorAll(".air").forEach(c => ys.push(top(c) - 70));
+      }
+    }
+    window.__cuts = ys.filter(y => !no.some(([a, b]) => y > a && y < b));
+  }
+
+  if(!shot) page.style.zoom=Math.min(1,document.documentElement.clientWidth/1920);
+  async function go() {
+    await document.fonts.ready;
+    await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+    cuts();
+    if (!shot) {
+      // как сайт: подогнать ширину под окно и плавно показывать блоки
+      const fit = () => { page.style.zoom = Math.min(1, document.documentElement.clientWidth / 1920); };
+      fit(); addEventListener("resize", fit);
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+      document.querySelectorAll(".proj-top, .cap-line, .lenta .area, .air, .blk > *:not(.hd)").forEach(el => { el.classList.add("rv"); io.observe(el); });
+      // предметы коллажа «наклеиваются» по очереди
+      document.querySelectorAll(".collage, .cross").forEach(g => g.querySelectorAll(".co").forEach((c, i) => {
+        c.classList.add("rv"); c.style.transitionDelay = (i * 0.09).toFixed(2) + "s"; io.observe(c);
+      }));
+    }
+    window.__ready = true;
+  }
+  go();
+})();
+
+const zoom11=document.getElementById('ornzoom');
+document.querySelectorAll('.ornrow button, .view12').forEach(b=>b.onclick=()=>{
+ const img=zoom11.querySelector('img')||new Image();zoom11.prepend(img);img.classList.toggle("paper12",b.classList.contains("view12"));img.classList.toggle("september",b.classList.contains("m0"));const tall=b.firstChild.naturalHeight>3*b.firstChild.naturalWidth;
+ img.classList.toggle('tallzoom',tall);
+ img.style.clipPath=b.classList.contains('ufirst')?'url(#fly18)':b.style.getPropertyValue('--shape')||'none';
+ img.style.aspectRatio=b.classList.contains('cut18')||b.classList.contains('ufirst')?b.firstChild.naturalWidth+'/'+b.firstChild.naturalHeight:'auto';
+ img.style.height=img.style.aspectRatio!=='auto'?'auto':'';
+ img.style.maxWidth=img.style.aspectRatio!=='auto'?'min(91vw,104vh)':'';
+ if(b.classList.contains('piece19')){img.style.clipPath=getComputedStyle(b.firstChild).clipPath;img.style.height='auto';img.style.maxWidth='min(92vw,110vh)'}
+ img.classList.toggle('gameZoom',b.classList.contains('g22'));img.classList.toggle('baku22',b.firstChild.classList.contains('baku22'));img.style.objectViewBox='none';if(b.classList.contains('frag'))img.style.objectViewBox='inset('+['0 50% 50% 0','0 0 50% 50%','50% 50% 0 0','50% 0 0 50%'][Number(b.classList[3][1])]+')';if(b.closest('.process33'))img.style.clipPath=['none','inset(0 0 1.8% 0)','inset(0.9% 3.4% 4% 3.4%)'][[...document.querySelectorAll('.process33 button')].indexOf(b)];img.src=b.firstChild.src;img.alt=b.firstChild.alt;zoom11.showModal();zoom11.scrollTop=0;
+});
+zoom11.onclick=()=>zoom11.close();
+</script><script>document.fonts.ready.then(()=>{
+const word=document.querySelector('#tees .spin-word'),ctx=document.createElement('canvas').getContext('2d');
+ctx.font='320px Dela';
+let w=ctx.measureText('ПРИНТЫ');
+word.style.fontSize=320*1890/(w.actualBoundingBoxLeft+w.actualBoundingBoxRight)+'px'
+});
+</script></body></html>
