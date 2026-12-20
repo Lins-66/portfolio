@@ -878,7 +878,8 @@ body:not(.still) .thanks .wink18{animation:jit 1.1s steps(1) infinite}
 </style><style id="portfolio-navigation-v2">
 :root{--portfolio-bar:60px}
 html{scroll-padding-top:calc(var(--portfolio-bar) + 10px)}
-.portfolio-bar{position:sticky;top:0;z-index:500;box-sizing:border-box;min-height:var(--portfolio-bar);display:flex;align-items:center;gap:clamp(10px,2.4vw,36px);padding:0 clamp(12px,4vw,80px);background:#201c28;color:#f6efff;border-bottom:1px solid #a48adb66;box-shadow:0 6px 20px #1f15432b;font:600 14px/1.2 Onest,sans-serif}
+body.lenta{padding-top:var(--portfolio-bar)}
+.portfolio-bar{position:fixed;inset:0 0 auto;z-index:500;box-sizing:border-box;min-height:var(--portfolio-bar);display:flex;align-items:center;gap:clamp(10px,2.4vw,36px);padding:0 clamp(12px,4vw,80px);background:#201c28;color:#f6efff;border-bottom:1px solid #a48adb66;box-shadow:0 6px 20px #1f15432b;font:600 14px/1.2 Onest,sans-serif}
 .portfolio-bar a{text-decoration:none;color:inherit}
 .portfolio-mark{flex:none;padding:7px 9px;border-radius:4px;background:#c9afff;color:#221530!important;font:400 12px/1.1 Dela,sans-serif;transform:rotate(-4deg);white-space:nowrap}
 .portfolio-menu,.portfolio-social{display:flex;align-items:center;gap:clamp(12px,2vw,29px)}
@@ -898,7 +899,7 @@ html{scroll-padding-top:calc(var(--portfolio-bar) + 10px)}
 @media(max-width:850px){:root{--portfolio-bar:52px}.portfolio-bar{gap:12px;padding-inline:12px}.portfolio-menu a{min-height:46px}.portfolio-menu{overflow:auto;scrollbar-width:thin;scrollbar-color:#ad86ec66 transparent;gap:17px}.portfolio-social{display:none}}
 @media(max-width:480px){.portfolio-postscript > div{align-items:flex-start;flex-direction:column;gap:12px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-@media print{.portfolio-bar,.portfolio-postscript{display:none}}
+@media print{body.lenta{padding-top:0}.portfolio-bar,.portfolio-postscript{display:none}}
 </style></head><body class="lenta" id="portfolio-top"><header class="portfolio-bar" aria-label="Навигация по портфолио">
 <a href="#portfolio-top" class="portfolio-mark" aria-label="К началу портфолио">ЛИНА ✦</a>
 <nav class="portfolio-menu" aria-label="Разделы портфолио"><a href="#about">Обо мне</a><a href="#part1">Брендинг</a><a href="#part2">Полиграфия</a><a href="#part3">Упаковка</a><a href="#part4">Веб-дизайн</a><a href="#part5">Одежда</a></nav>
